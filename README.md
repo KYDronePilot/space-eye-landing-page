@@ -4,6 +4,8 @@ The site at [spaceeye.app](https://spaceeye.app), for
 [SpaceEye](https://github.com/KYDronePilot/SpaceEye) and the native Mac and iPhone
 apps in [SpaceEye-Swift](https://github.com/KYDronePilot/SpaceEye-Swift).
 
+[![The top of the site: the latest satellite image of the United States fills the page, with the headline "Live Earth from space, on your desktop." and a window for picking another view](.github/screenshot.jpg)](https://spaceeye.app)
+
 It is a [Jekyll](https://jekyllrb.com) site with no build step of its own: the
 styles and the script are plain files, served as they are.
 
@@ -58,6 +60,11 @@ Pushing to `master` builds the site and publishes it to the `gh-pages` branch,
 with the [workflow](.github/workflows/build-jekyll.yml) in this repo. Pull
 requests are built as well, but not published. The built site is attached to
 each run for a week, as an artifact named `site`.
+
+## Issues
+
+Found something wrong with the site, or with one of the apps? Please open an
+issue in the [SpaceEye repo](https://github.com/KYDronePilot/SpaceEye/issues).
 
 ## Credits
 
