@@ -1,0 +1,86 @@
+{%- comment -%}
+  SpaceEye for iPhone, which is made of widgets. The Home Screen and the Lock
+  Screen are pictures of real ones; StandBy is drawn, with the visitor's time.
+  Until `iphone.available` is set in _config.yml, it says the app is coming.
+{%- endcomment -%}
+<section class="section" id="iphone">
+  <div class="container">
+    <header class="section__head section__head--split" data-reveal>
+      <div>
+        <p class="eyebrow">
+          <img src="/assets/img/app-icon-iphone-256.png" width="56" height="56" alt="" loading="lazy">
+          {{ site.app_name }} for iPhone
+          {%- if site.iphone.available %}
+          <span class="eyebrow__tag">New</span>
+          {%- endif %}
+        </p>
+        <h2><span class="phrase">Live Earth widgets,</span> <span class="phrase">for your iPhone.</span></h2>
+        <p class="lead">
+          An iPhone app can’t change your wallpaper, so this one is made of widgets. Add one, and
+          it shows the latest image from a weather satellite and updates itself through the day.
+        </p>
+      </div>
+      <div class="section__actions">
+        {%- if site.iphone.available %}
+        <a class="badge" href="{{ site.iphone.link }}">
+          <img src="/assets/badges/app-store.svg" width="120" height="40" alt="Download {{ site.app_name }} for iPhone on the App Store" loading="lazy">
+        </a>
+        {%- else %}
+        <p class="soon">Coming soon to the App Store</p>
+        {%- endif %}
+        <a class="link" href="{{ site.repos.swift.link }}/tree/main/ios">
+          {% include icon.html name="github" %} Read the source {% include icon.html name="arrow-up-right" %}
+        </a>
+      </div>
+    </header>
+
+    <div class="widgets">
+      <article class="card card--rise card--home" data-reveal>
+        <div class="card__body">
+          <h3>Every widget, its own view</h3>
+          <p>Small, medium and large ones, side by side on your Home Screen.</p>
+        </div>
+        <div class="card__art">
+          <div class="phone">
+            <div class="phone__screen">
+              <img src="/assets/img/iphone-home.webp" width="680" height="1477" loading="lazy" decoding="async" alt="An iPhone’s Home Screen with four {{ site.app_name }} widgets: the continental US, the Earth from two satellites, and Australia">
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card card--rise card--lock" data-reveal>
+        <div class="card__body">
+          <h3>At a glance, on your Lock Screen</h3>
+          <p>Round and wide widgets, under the clock.</p>
+        </div>
+        <div class="card__art">
+          <div class="phone">
+            <div class="phone__screen">
+              <img src="/assets/img/iphone-lock.webp" width="680" height="1020" loading="lazy" decoding="async" alt="An iPhone’s Lock Screen with a wide and a round {{ site.app_name }} widget under the clock">
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card card--rise card--zoom" data-reveal>
+        <img class="card__backdrop" src="/assets/img/iphone-zoom.webp" width="900" height="986" loading="lazy" decoding="async" alt="A storm off the east coast of the United States, seen from space">
+        <div class="card__body">
+          <h3>Zoom in on storms</h3>
+          <p>Open any of the 19 views in the app, and get close to the clouds and coastlines.</p>
+        </div>
+      </article>
+
+      <article class="card card--standby" data-reveal>
+        <div class="card__body">
+          <h3>Earth on your nightstand</h3>
+          <p>In StandBy, the planet glows beside the clock while your iPhone charges.</p>
+        </div>
+        <div class="standby" aria-hidden="true">
+          <img src="/assets/img/full-disk-goes-east.webp" width="840" height="840" alt="" loading="lazy" decoding="async">
+          <p class="standby__clock"><span data-date="short">Mon Dec 28</span><b data-clock="short">9:41</b></p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>

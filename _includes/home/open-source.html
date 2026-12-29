@@ -1,0 +1,58 @@
+{%- comment -%}
+  The two repositories. SpaceEye is the original app and the home of the
+  project; SpaceEye-Swift has the native apps, for Mac and iPhone.
+{%- endcomment -%}
+<section class="section section--tinted" id="open-source">
+  <div class="container">
+    <header class="section__head" data-reveal>
+      <h2><span class="phrase">Open source,</span> <span class="phrase">every app.</span></h2>
+      <p class="lead">
+        {{ site.app_name }} began as one app for Mac and Windows, and it still is. The Mac App
+        Store version and the iPhone app are native ones, and their source is public too.
+      </p>
+    </header>
+
+    <div class="repos">
+      <a class="repo" href="{{ site.repos.main.link }}" data-reveal>
+        <p class="repo__path">
+          {% include icon.html name="github" %}
+          <span>{{ site.repos.main.slug | split: '/' | first }}/<b>{{ site.repos.main.name }}</b></span>
+        </p>
+        <p class="repo__about">
+          The original {{ site.app_name }}, for Mac and Windows, and the home of the project.
+          Issues and feature requests for all the apps are kept here.
+        </p>
+        <p class="repo__facts">
+          <span class="repo__language repo__language--typescript">TypeScript</span>
+          <span>Electron</span>
+          <span>MIT</span>
+          {%- if site.show_github_stars %}
+          <span class="stars" data-github-stars="{{ site.repos.main.slug }}" hidden>{% include icon.html name="star" %}<span data-count></span></span>
+          {%- endif %}
+        </p>
+      </a>
+
+      <a class="repo" href="{{ site.repos.swift.link }}" data-reveal>
+        <p class="repo__path">
+          {% include icon.html name="github" %}
+          <span>{{ site.repos.swift.slug | split: '/' | first }}/<b>{{ site.repos.swift.name }}</b></span>
+          <span class="repo__tag">Newly open source</span>
+        </p>
+        <p class="repo__about">
+          The native apps, written in Swift and SwiftUI: the {{ site.app_name }} you get from
+          the Mac App Store, and {{ site.app_name }} for iPhone.
+        </p>
+        <p class="repo__facts">
+          <span class="repo__language repo__language--swift">Swift</span>
+          <span>SwiftUI</span>
+          <span>MIT</span>
+        </p>
+      </a>
+    </div>
+
+    <p class="repos__more" data-reveal>
+      Found a bug, or have an idea?
+      <a class="link" href="{{ site.repos.main.issues_link }}">Open an issue on GitHub {% include icon.html name="arrow-up-right" %}</a>
+    </p>
+  </div>
+</section>

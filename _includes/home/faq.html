@@ -1,0 +1,80 @@
+<section class="section" id="questions">
+  <div class="container questions">
+    <header class="section__head" data-reveal>
+      <h2>Questions</h2>
+    </header>
+
+    <div class="faq" data-reveal>
+      <details>
+        <summary>Is {{ site.app_name }} really free?</summary>
+        <p>
+          Yes. There are no ads, no accounts and no in-app purchases, and the source code is
+          <a href="#open-source">on GitHub</a>.
+        </p>
+      </details>
+
+      <details>
+        <summary>How often does my wallpaper change?</summary>
+        <p>
+          Every 15 to 20 minutes, depending on the satellite your view comes from.
+          {{ site.app_name }} fetches each new image in the background, so there is nothing for
+          you to do. On an iPhone, iOS decides when widgets update, so a widget can be a little
+          behind.
+        </p>
+      </details>
+
+      <details>
+        <summary>Why is my wallpaper dark?</summary>
+        <p>
+          You are looking at the night side of the Earth. After sunset the imagery shows clouds
+          in infrared over the lights of cities, and daylight returns with the sunrise.
+        </p>
+      </details>
+
+      <details>
+        <summary>What happens when a satellite stops sending images?</summary>
+        <p>
+          The view goes into backup mode: it shows an image from the same time on an earlier day
+          until live images are back.
+        </p>
+      </details>
+
+      <details>
+        <summary>Does it work with more than one display?</summary>
+        <p>
+          Yes. Each display gets an image suited to its resolution, and you can choose which
+          of them show {{ site.app_name }}. On a Mac, you can choose desktops (Spaces) too.
+        </p>
+      </details>
+
+      <details>
+        <summary>Where is {{ site.app_name }}’s window?</summary>
+        <p>
+          It opens from the eye icon: in the menu bar on a Mac, or in the notification area on
+          Windows, where new icons start out behind the ^ arrow.
+        </p>
+      </details>
+
+      <details>
+        <summary>Can it set the wallpaper of my iPhone?</summary>
+        <p>
+          iOS doesn’t let apps do that, which is why {{ site.app_name }} for iPhone is made of
+          widgets. If you would like the Earth behind your Lock Screen too, turn on Photos album
+          mode in its settings: it saves new images to an album, for a Photo Shuffle Lock Screen
+          to show.
+        </p>
+      </details>
+      {%- if site.iphone.available %}
+
+      <details>
+        <summary>I have EarthWatch. Should I switch?</summary>
+        <p>
+          {{ site.app_name }} for iPhone is what EarthWatch has grown into. If you set up your
+          Lock Screen with EarthWatch, turn on Photos album mode in {{ site.app_name }}’s
+          settings, and it carries on with the same album.
+        </p>
+      </details>
+      {%- endif %}
+    </div>
+  </div>
+</section>

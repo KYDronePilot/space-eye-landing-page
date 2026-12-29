@@ -1,0 +1,2753 @@
+/*
+ * SpaceEye: https://spaceeye.app
+ *
+ * The look of the site. Plain CSS, served as it is.
+ *
+ *   1. Tokens          6. Sections and cards     11. Download, source, questions
+ *   2. Base            7. Feature pictures       12. Footer
+ *   3. Navigation      8. Mac and Windows        13. Text pages
+ *   4. Buttons         9. iPhone                 14. Motion
+ *   5. Hero, picker   10. Satellites
+ */
+
+/* 1. Tokens ---------------------------------------------------------------- */
+
+:root {
+  color-scheme: dark;
+
+  /* The black of space, the blues of the app icon, the green of "Live" */
+  --bg: #05070c;
+  --bg-raised: #0a0e16;
+  --surface: rgb(255 255 255 / 0.045);
+  --surface-strong: rgb(255 255 255 / 0.085);
+  --line: rgb(255 255 255 / 0.09);
+  --line-strong: rgb(255 255 255 / 0.18);
+  --text: #f4f6fa;
+  --text-soft: #aab3c2;
+  --text-faint: #7f899a;
+  --accent: #55b6ff;
+  --accent-mid: #2f7ef0;
+  --accent-deep: #1657e0;
+  --live: #3ddc84;
+
+  /* The system's own typeface: San Francisco on a Mac, Segoe UI on Windows */
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", system-ui,
+    Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, "Cascadia Mono", Consolas,
+    "Liberation Mono", monospace;
+
+  --gutter: clamp(20px, 4vw, 40px);
+  --width: 1200px;
+  --nav-height: 60px;
+  --radius: 20px;
+  --radius-small: 12px;
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* 2. Base ------------------------------------------------------------------ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-height) + 20px);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 1rem/1.6 var(--font);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+figure {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: clamp(2rem, 1.25rem + 3vw, 3.25rem);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  word-spacing: 0.06em;
+}
+
+h3 {
+  font-size: 1.2rem;
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* Words of a heading that should stay on one line together */
+.phrase {
+  display: inline-block;
+}
+
+:where(ul, ol)[role="list"] {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+::selection {
+  background: rgb(85 182 255 / 0.35);
+}
+
+.icon {
+  display: inline-block;
+  flex: none;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.125em;
+}
+
+/* What is only for one kind of computer. The page starts with the visitor's
+   own, and the switch in the Mac and Windows section changes it. */
+[data-platform="mac"] .on-windows,
+[data-platform="windows"] .on-mac {
+  display: none;
+}
+
+.container {
+  width: min(100% - 2 * var(--gutter), var(--width));
+  margin-inline: auto;
+}
+
+.skip-link {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: var(--text);
+  color: var(--bg);
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.lead {
+  max-width: 40em;
+  color: var(--text-soft);
+  font-size: clamp(1.075rem, 1rem + 0.5vw, 1.3rem);
+  line-height: 1.5;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  color: var(--accent);
+  font-weight: 550;
+  text-decoration: none;
+}
+
+.link:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* 3. Navigation ------------------------------------------------------------ */
+
+.nav {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  height: var(--nav-height);
+  border-bottom: 1px solid rgb(255 255 255 / 0.07);
+  background: rgb(5 7 12 / 0.6);
+  -webkit-backdrop-filter: blur(20px) saturate(1.6);
+  backdrop-filter: blur(20px) saturate(1.6);
+}
+
+.nav__inner {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  height: 100%;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.075rem;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  text-decoration: none;
+}
+
+.brand img {
+  width: 32px;
+  height: 32px;
+}
+
+.nav__links {
+  display: flex;
+  gap: 2px;
+  margin-left: 12px;
+}
+
+.nav__links a {
+  padding: 6px 12px;
+  border-radius: 8px;
+  color: var(--text-soft);
+  font-size: 0.925rem;
+  text-decoration: none;
+  transition: color 0.15s, background-color 0.15s;
+}
+
+.nav__links a:hover,
+.nav__links a[aria-current="page"] {
+  background: var(--surface-strong);
+  color: var(--text);
+}
+
+.nav__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.nav__github {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  color: var(--text-soft);
+  font-size: 0.925rem;
+  text-decoration: none;
+  transition: color 0.15s, background-color 0.15s;
+}
+
+.nav__github:hover {
+  background: var(--surface-strong);
+  color: var(--text);
+}
+
+.nav__github .icon {
+  font-size: 1.15rem;
+}
+
+.stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.stars[hidden] {
+  display: none;
+}
+
+.stars .icon {
+  color: #f5c451;
+  font-size: 0.85em;
+}
+
+.nav__github .stars {
+  padding-left: 9px;
+  border-left: 1px solid var(--line-strong);
+}
+
+/* 4. Buttons and badges ---------------------------------------------------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 22px;
+  border-radius: 999px;
+  font-size: 0.975rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.2s var(--ease), filter 0.2s;
+}
+
+.btn--small {
+  height: 36px;
+  padding: 0 16px;
+  font-size: 0.9rem;
+}
+
+.btn--primary {
+  background: linear-gradient(180deg, var(--accent-mid), var(--accent-deep));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3), 0 6px 20px rgb(22 87 224 / 0.35);
+  color: #fff;
+}
+
+.btn--primary:hover {
+  filter: brightness(1.12);
+  transform: translateY(-1px);
+}
+
+/* The stores' own badges, shown as they come. Apple's is 40 units tall;
+   Microsoft's is 42 inside a 1 unit margin, which is trimmed off here so
+   that the two stand the same height. */
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.badge {
+  --badge-height: 48px;
+  display: inline-block;
+  border-radius: 9px;
+  line-height: 0;
+  transition: transform 0.2s var(--ease), filter 0.2s;
+}
+
+.badge img {
+  width: auto;
+  height: var(--badge-height);
+}
+
+.badge:hover {
+  filter: brightness(1.15);
+  transform: translateY(-2px);
+}
+
+.badge--microsoft {
+  border-radius: 5px;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.32);
+}
+
+.badge--microsoft img {
+  height: calc(var(--badge-height) * 44 / 42);
+  margin: calc(var(--badge-height) / -42);
+}
+
+/* In the place of a badge, for an app that isn't out yet */
+.soon {
+  display: inline-flex;
+  align-items: center;
+  height: 48px;
+  padding: 0 18px;
+  border: 1px dashed rgb(255 255 255 / 0.3);
+  border-radius: 9px;
+  color: var(--text-soft);
+  font-size: 0.95rem;
+  font-weight: 550;
+  white-space: nowrap;
+}
+
+/* 5. Hero and view picker -------------------------------------------------- */
+
+.hero {
+  position: relative;
+  display: flex;
+  min-height: clamp(720px, 100svh, 1000px);
+  overflow: hidden;
+  background: #000;
+  isolation: isolate;
+}
+
+.hero__walls {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+
+/* Two layers, so that one view can fade into the next */
+.wall {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  /* One cell the size of the layer, for the picture's size to be a share of */
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  opacity: 0;
+  transition: opacity 1.1s ease;
+}
+
+.wall.is-shown {
+  opacity: 1;
+}
+
+.wall img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: filter 0.7s ease, transform 0.9s var(--ease);
+}
+
+/* A thumbnail stands in while the full image downloads */
+.wall.is-preview img {
+  filter: blur(16px);
+  transform: scale(1.05);
+}
+
+/* Full disk views show the whole planet rather than filling the screen */
+.wall.is-fit img {
+  width: auto;
+  height: min(80%, 86vw);
+  margin-top: var(--nav-height);
+  border-radius: 50%;
+  aspect-ratio: 1;
+}
+
+.hero__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(to top, var(--bg) 0%, rgb(5 7 12 / 0.88) 13%, rgb(5 7 12 / 0.4) 40%, rgb(5 7 12 / 0) 62%),
+    linear-gradient(to right, rgb(5 7 12 / 0.78) 0%, rgb(5 7 12 / 0.46) 32%, rgb(5 7 12 / 0) 60%),
+    linear-gradient(to bottom, rgb(5 7 12 / 0.5) 0, rgb(5 7 12 / 0) 160px);
+}
+
+.hero__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 376px;
+  gap: 48px;
+  align-items: end;
+  padding-block: calc(var(--nav-height) + 28px) clamp(48px, 7vh, 84px);
+}
+
+.hero__copy {
+  display: grid;
+  justify-items: start;
+  gap: 22px;
+}
+
+.caption {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 13px 8px 11px;
+  border: 1px solid rgb(255 255 255 / 0.16);
+  border-radius: 999px;
+  background: rgb(5 7 12 / 0.5);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  color: rgb(255 255 255 / 0.86);
+  font: 500 0.72rem/1.2 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.caption__dot,
+.picker__dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--text-faint);
+  transition: background-color 0.3s;
+}
+
+.caption__prefix[hidden] {
+  display: none;
+}
+
+[data-state="loading"] > .caption__dot,
+[data-state="loading"] .picker__dot {
+  background: #f5c451;
+}
+
+[data-state="live"] > .caption__dot,
+[data-state="live"] .picker__dot {
+  background: var(--live);
+  box-shadow: 0 0 10px rgb(61 220 132 / 0.7);
+}
+
+.hero__title {
+  font-size: clamp(2.75rem, 1.2rem + 4.4vw, 4.5rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  word-spacing: 0.04em;
+  text-shadow: 0 2px 40px rgb(0 0 0 / 0.45);
+}
+
+.hero__lead {
+  max-width: 30em;
+  text-wrap: balance;
+  color: rgb(255 255 255 / 0.84);
+  font-size: clamp(1.1rem, 1rem + 0.55vw, 1.35rem);
+  line-height: 1.45;
+  text-shadow: 0 1px 20px rgb(0 0 0 / 0.5);
+}
+
+.hero .badges {
+  margin-top: 6px;
+}
+
+.hero__more {
+  color: var(--text-soft);
+  font-size: 0.95rem;
+}
+
+.hero__more a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  color: var(--text);
+  font-weight: 550;
+  text-decoration: underline;
+  text-decoration-color: rgb(255 255 255 / 0.35);
+  text-underline-offset: 0.22em;
+}
+
+.hero__more a:hover {
+  text-decoration-color: currentColor;
+}
+
+/* The picker: on a wide screen it is the app's window, at the top right as
+   it would hang from the menu bar. On a narrow one it is a row to swipe. */
+.picker {
+  align-self: start;
+  padding: 14px;
+  border: 1px solid rgb(255 255 255 / 0.15);
+  border-radius: 22px;
+  background: rgb(16 19 27 / 0.66);
+  box-shadow: 0 32px 80px rgb(0 0 0 / 0.55), inset 0 1px 0 rgb(255 255 255 / 0.08);
+  -webkit-backdrop-filter: blur(30px) saturate(1.5);
+  backdrop-filter: blur(30px) saturate(1.5);
+}
+
+.no-js .picker {
+  display: none;
+}
+
+.picker__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 4px 12px;
+}
+
+.picker__title {
+  font-size: 0.975rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.picker__hint {
+  display: none;
+}
+
+.segmented {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 9px;
+  background: rgb(255 255 255 / 0.09);
+}
+
+.segmented__button {
+  padding: 4px 12px;
+  border-radius: 7px;
+  color: var(--text-soft);
+  font-size: 0.8rem;
+  font-weight: 550;
+  transition: color 0.15s, background-color 0.15s;
+}
+
+.segmented__button:hover {
+  color: var(--text);
+}
+
+.segmented__button[aria-pressed="true"] {
+  background: var(--accent-mid);
+  color: #fff;
+}
+
+.segmented--large {
+  padding: 3px;
+  border-radius: 13px;
+}
+
+.segmented--large .segmented__button {
+  min-width: 112px;
+  padding: 8px 20px;
+  border-radius: 10px;
+  font-size: 0.95rem;
+}
+
+.picker__views {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.picker[data-filter="region"] li[data-kind="full-disk"],
+.picker[data-filter="full-disk"] li[data-kind="region"] {
+  display: none;
+}
+
+.tile {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #000;
+  aspect-ratio: 5 / 3;
+  text-align: left;
+  transition: transform 0.2s var(--ease);
+}
+
+.tile:hover {
+  transform: scale(1.025);
+}
+
+.tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tile[data-kind="full-disk"] img {
+  padding: 5px 0;
+  object-fit: contain;
+}
+
+.tile::before {
+  content: "";
+  position: absolute;
+  inset: 40% 0 0;
+  background: linear-gradient(to top, rgb(0 0 0 / 0.78), rgb(0 0 0 / 0));
+}
+
+.tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: inherit;
+  transition: border-color 0.15s, border-width 0.15s;
+}
+
+.tile[aria-pressed="true"]::after {
+  border: 2.5px solid var(--accent);
+}
+
+.tile__label {
+  position: absolute;
+  inset: auto 9px 7px;
+  display: grid;
+  line-height: 1.2;
+}
+
+.tile__satellite {
+  color: rgb(255 255 255 / 0.72);
+  font-size: 0.66rem;
+  font-weight: 550;
+}
+
+.tile__name {
+  font-size: 0.8rem;
+  text-wrap: balance;
+  font-weight: 650;
+  letter-spacing: -0.005em;
+}
+
+.tile__check {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--accent-mid);
+  box-shadow: 0 0 0 1.5px #fff;
+  font-size: 0.72rem;
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity 0.15s, transform 0.2s var(--ease);
+}
+
+.tile[aria-pressed="true"] .tile__check {
+  opacity: 1;
+  transform: none;
+}
+
+/* What else there is, behind the words that say so */
+.tile__others {
+  display: grid;
+  grid-template: repeat(2, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr));
+  gap: 2px;
+  height: 100%;
+  opacity: 0.5;
+  transition: opacity 0.2s;
+}
+
+.tile--more:hover .tile__others {
+  opacity: 0.75;
+}
+
+.tile--new {
+  display: grid;
+  place-items: center;
+  background: rgb(255 255 255 / 0.04);
+  color: var(--text-soft);
+  text-decoration: none;
+  transition: transform 0.2s var(--ease), color 0.15s, background-color 0.15s;
+}
+
+.tile--new::before {
+  display: none;
+}
+
+.tile--new::after {
+  border: 1px dashed rgb(255 255 255 / 0.28);
+}
+
+.tile--new:hover {
+  background: rgb(255 255 255 / 0.08);
+  color: var(--text);
+}
+
+.tile__plus {
+  margin-bottom: 26px;
+  font-size: 1.5rem;
+  font-weight: 300;
+  line-height: 1;
+}
+
+.picker__status {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 12px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: rgb(255 255 255 / 0.07);
+  color: var(--text-soft);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+@media (max-width: 1040px) {
+  .hero {
+    min-height: 0;
+  }
+
+  /* The picture keeps to the top of the hero, where it can still be seen
+     while a view is picked from the row below the text */
+  .hero__walls {
+    bottom: auto;
+    height: min(86svh, 660px);
+  }
+
+  .wall.is-fit img {
+    height: min(64%, 84vw);
+    margin-top: calc(var(--nav-height) - 14%);
+  }
+
+  .hero__scrim {
+    bottom: auto;
+    height: min(86svh, 660px);
+    background:
+      linear-gradient(to top, var(--bg) 0%, rgb(5 7 12 / 0.9) 22%, rgb(5 7 12 / 0.45) 52%, rgb(5 7 12 / 0) 78%),
+      linear-gradient(to bottom, rgb(5 7 12 / 0.5) 0, rgb(5 7 12 / 0) 140px);
+  }
+
+  .hero__inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+    padding-block: min(40svh, 320px) 40px;
+  }
+
+  .picker {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .picker__head {
+    padding: 0 0 12px;
+  }
+
+  .picker__name,
+  .picker .segmented {
+    display: none;
+  }
+
+  .picker__hint {
+    display: inline;
+    color: var(--text-soft);
+    font: 500 0.72rem/1.2 var(--mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .picker__views {
+    display: flex;
+    gap: 10px;
+    margin-inline: calc(var(--gutter) * -1);
+    padding: 3px var(--gutter);
+    overflow-x: auto;
+    scroll-padding-inline: var(--gutter);
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+
+  .picker__views::-webkit-scrollbar {
+    display: none;
+  }
+
+  .picker__views li,
+  .picker[data-filter] .picker__views li {
+    display: block;
+    flex: 0 0 156px;
+    scroll-snap-align: start;
+  }
+
+  .tile:hover {
+    transform: none;
+  }
+
+  .picker__status {
+    display: inline-flex;
+    padding: 0;
+    background: none;
+  }
+}
+
+/* 6. Sections and cards ---------------------------------------------------- */
+
+.section {
+  padding-block: clamp(72px, 9vw, 136px);
+}
+
+.section--tinted {
+  border-block: 1px solid var(--line);
+  background:
+    radial-gradient(80% 60% at 50% 0%, rgb(47 126 240 / 0.09), rgb(47 126 240 / 0) 70%),
+    var(--bg-raised);
+}
+
+.section__head {
+  display: grid;
+  gap: 18px;
+  max-width: 900px;
+  margin-bottom: clamp(36px, 5vw, 64px);
+}
+
+.section__head--center {
+  justify-items: center;
+  margin-inline: auto;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.section__head--center .lead {
+  text-wrap: inherit;
+}
+
+.section__head--split {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 28px 56px;
+  align-items: end;
+  max-width: none;
+}
+
+.section__head--split > div:first-child {
+  display: grid;
+  gap: 18px;
+  max-width: 760px;
+}
+
+.section__actions {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+  padding-bottom: 4px;
+}
+
+.eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  color: var(--accent);
+  font: 500 0.75rem/1.2 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.eyebrow img {
+  width: 48px;
+  height: 48px;
+}
+
+.eyebrow__tag,
+.repo__tag {
+  padding: 4px 9px;
+  border: 1px solid rgb(61 220 132 / 0.35);
+  border-radius: 999px;
+  background: rgb(61 220 132 / 0.1);
+  color: var(--live);
+  font: 500 0.68rem/1.2 var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.06), rgb(255 255 255 / 0.02));
+  transition: border-color 0.25s;
+}
+
+.card:hover {
+  border-color: var(--line-strong);
+}
+
+.card__art {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  min-height: 190px;
+  padding: 32px 28px 8px;
+}
+
+.card__art--tall {
+  min-height: 300px;
+  padding-top: 36px;
+}
+
+.card__body {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  padding: 24px 28px 28px;
+}
+
+.card__body p {
+  color: var(--text-soft);
+}
+
+.card__body .link {
+  margin-top: 6px;
+  font-size: 0.95rem;
+}
+
+.bento {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.card--cadence {
+  grid-column: span 7;
+}
+
+.card--views {
+  grid-column: span 5;
+}
+
+.card--sharp,
+.card--quiet,
+.card--free {
+  grid-column: span 4;
+}
+
+.trio {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.also {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px 32px;
+  margin-top: clamp(36px, 5vw, 56px);
+}
+
+.also li {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line-strong);
+}
+
+.also h3 {
+  font-size: 1rem;
+}
+
+.also p {
+  color: var(--text-soft);
+  font-size: 0.95rem;
+}
+
+@media (max-width: 1040px) {
+  .card--cadence,
+  .card--views {
+    grid-column: span 12;
+  }
+
+  .card--sharp,
+  .card--quiet,
+  .card--free {
+    grid-column: span 6;
+  }
+
+  .card--free {
+    grid-column: span 12;
+  }
+
+  .trio {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .trio > :last-child {
+    grid-column: span 2;
+  }
+
+  .also {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .section__head--split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .card--sharp,
+  .card--quiet {
+    grid-column: span 12;
+  }
+
+  .trio {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .trio > :last-child {
+    grid-column: auto;
+  }
+
+  .card__art,
+  .card__art--tall {
+    min-height: 0;
+    padding: 30px 22px 6px;
+  }
+
+  .dayline__ticks i {
+    width: 1.5px;
+  }
+
+  .card__body {
+    padding: 22px 22px 24px;
+  }
+}
+
+@media (max-width: 520px) {
+  .also {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* 7. Feature pictures ------------------------------------------------------ */
+
+/* A day of images: one mark for each, every 20 minutes */
+.dayline {
+  display: grid;
+  gap: 16px;
+  width: 100%;
+}
+
+.dayline__count {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  color: var(--text-soft);
+}
+
+.dayline__count strong {
+  color: var(--text);
+  font-size: clamp(2.75rem, 2rem + 3vw, 4rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
+}
+
+.dayline__ticks {
+  display: grid;
+  grid-template-columns: repeat(73, minmax(0, 1fr));
+  align-items: end;
+  height: 46px;
+}
+
+.dayline__ticks i {
+  justify-self: center;
+  width: 2px;
+  height: 38%;
+  border-radius: 1px;
+  background: rgb(255 255 255 / 0.17);
+  transition: background-color 0.4s, height 0.4s var(--ease);
+}
+
+.dayline__ticks i:nth-child(3n + 1) {
+  height: 62%;
+}
+
+.dayline__ticks i:nth-child(18n + 1) {
+  height: 100%;
+}
+
+.dayline__ticks i.is-past {
+  background: var(--accent);
+}
+
+.dayline__ticks i.is-now {
+  height: 100%;
+  background: var(--live);
+  box-shadow: 0 0 12px rgb(61 220 132 / 0.8);
+}
+
+.dayline__hours {
+  display: flex;
+  justify-content: space-between;
+  color: var(--text-faint);
+  font: 500 0.7rem/1 var(--mono);
+  letter-spacing: 0.04em;
+}
+
+/* The satellites' views, side by side */
+.disks {
+  display: flex;
+  justify-content: center;
+  gap: clamp(8px, 1.4vw, 14px);
+  width: 100%;
+}
+
+.disks__disk {
+  flex: 0 1 84px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #23406d, #0a1226 70%);
+  aspect-ratio: 1;
+}
+
+.disks--single .disks__disk {
+  flex-basis: 150px;
+}
+
+.disks__disk img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The sizes an image comes in */
+.sizes {
+  position: relative;
+  width: min(100%, 300px);
+  overflow: hidden;
+  border-radius: 10px;
+  background: linear-gradient(rgb(5 7 12 / 0.5), rgb(5 7 12 / 0.5)),
+    url("/assets/img/hero-continental-us-960.webp") center / cover;
+  aspect-ratio: 5 / 3;
+}
+
+.sizes__box {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  border: 1px solid rgb(255 255 255 / 0.4);
+  border-radius: 0 9px 0 0;
+}
+
+.sizes__box:nth-child(1) {
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+}
+
+.sizes__box:nth-child(2) {
+  width: 66.667%;
+  height: 66.667%;
+  border-bottom: 0;
+  border-left: 0;
+}
+
+.sizes__box:nth-child(3) {
+  width: 33.333%;
+  height: 33.333%;
+  border-bottom: 0;
+  border-left: 0;
+  background: rgb(47 126 240 / 0.3);
+}
+
+.sizes__box b {
+  position: absolute;
+  top: 7px;
+  right: 9px;
+  color: rgb(255 255 255 / 0.9);
+  font: 500 0.7rem/1 var(--mono);
+  letter-spacing: 0.02em;
+}
+
+/* The corner of a menu bar, with the app's window open under its icon */
+.menu {
+  display: grid;
+  justify-items: start;
+  width: 100%;
+}
+
+.menu__window {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+  width: 132px;
+  margin: 9px 0 0 4px;
+  padding: 7px;
+  border: 1px solid rgb(255 255 255 / 0.14);
+  border-radius: 12px;
+  background: rgb(255 255 255 / 0.08);
+  box-shadow: 0 14px 30px rgb(0 0 0 / 0.4);
+}
+
+.menu__window::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 24px;
+  width: 9px;
+  height: 9px;
+  border-top: 1px solid rgb(255 255 255 / 0.14);
+  border-left: 1px solid rgb(255 255 255 / 0.14);
+  background: #1c1f27;
+  transform: rotate(45deg);
+}
+
+.menu__window i {
+  border-radius: 6px;
+  background: #000 url("/assets/img/hero-continental-us-960.webp") center / cover;
+  aspect-ratio: 5 / 3;
+}
+
+.menu__window i:nth-child(1) {
+  box-shadow: 0 0 0 1.5px var(--accent);
+}
+
+.menu__window i:nth-child(2) {
+  background: #000 url("/assets/img/full-disk-goes-east.webp") center / contain no-repeat;
+}
+
+.menu__window i:nth-child(3) {
+  background-position: 12% 85%;
+  background-size: 240%;
+}
+
+.menu__window i:nth-child(4) {
+  background-position: 88% 70%;
+  background-size: 260%;
+}
+
+.menubar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  width: 100%;
+  height: 38px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: rgb(255 255 255 / 0.07);
+  color: rgb(255 255 255 / 0.8);
+  font-size: 0.825rem;
+  font-weight: 500;
+}
+
+.menubar__app {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 26px;
+  margin-right: auto;
+  border-radius: 7px;
+  background: rgb(255 255 255 / 0.2);
+  box-shadow: 0 0 0 4px rgb(85 182 255 / 0.18), 0 0 24px rgb(85 182 255 / 0.5);
+  color: #fff;
+}
+
+.menubar__app .icon {
+  width: 20px;
+  height: 16px;
+}
+
+.menubar__item {
+  flex: none;
+  opacity: 0.75;
+}
+
+.menubar__item--wifi {
+  width: 16px;
+  height: 12px;
+  border-radius: 16px 16px 0 0 / 12px 12px 0 0;
+  background: repeating-radial-gradient(circle at 50% 100%, currentColor 0 2px, transparent 2px 5px);
+  clip-path: polygon(50% 100%, 0 30%, 0 0, 100% 0, 100% 30%);
+}
+
+.menubar__item--battery {
+  position: relative;
+  width: 22px;
+  height: 11px;
+  border: 1.5px solid currentColor;
+  border-radius: 3.5px;
+}
+
+.menubar__item--battery::before {
+  content: "";
+  position: absolute;
+  inset: 1.5px 5px 1.5px 1.5px;
+  border-radius: 1px;
+  background: currentColor;
+}
+
+.menubar__clock {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* The same on Windows: the end of the taskbar, with the window above it */
+.menu--windows {
+  justify-items: end;
+}
+
+.menu--windows .menu__window {
+  margin: 0 4px 8px 0;
+  border-radius: 7px;
+}
+
+.menu--windows .menu__window::before {
+  display: none;
+}
+
+.menu--windows .menu__window i {
+  border-radius: 3px;
+}
+
+.menu--windows .menubar {
+  gap: 12px;
+  height: 44px;
+  border-radius: 7px;
+}
+
+.menu--windows .menubar__app {
+  width: 34px;
+  height: 32px;
+  margin-right: 0;
+  border-radius: 5px;
+}
+
+.menu--windows .menubar__clock {
+  display: grid;
+  font-size: 0.7rem;
+  line-height: 1.35;
+  text-align: right;
+}
+
+/* What it doesn't have */
+.checks {
+  display: grid;
+  gap: 12px;
+  width: 100%;
+  font-size: 1.05rem;
+  font-weight: 550;
+}
+
+.checks li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.checks .icon {
+  width: 24px;
+  height: 24px;
+  padding: 5px;
+  border-radius: 50%;
+  background: rgb(61 220 132 / 0.14);
+  color: var(--live);
+}
+
+/* A custom view: a rectangle on the full disk */
+.crop {
+  position: relative;
+  width: min(100%, 290px);
+  overflow: hidden;
+  border-radius: 50%;
+  aspect-ratio: 1;
+}
+
+.crop img {
+  width: 100%;
+  height: 100%;
+}
+
+.crop__frame {
+  position: absolute;
+  top: 20%;
+  left: 18%;
+  width: 50%;
+  border: 1.5px solid #fff;
+  border-radius: 3px;
+  box-shadow: 0 0 0 600px rgb(5 7 12 / 0.6);
+  aspect-ratio: 16 / 10;
+}
+
+.crop__frame i {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  background: #fff;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.5);
+}
+
+.crop__frame i:nth-child(1) { top: -5px; left: -5px; }
+.crop__frame i:nth-child(2) { top: -5px; right: -5px; }
+.crop__frame i:nth-child(3) { bottom: -5px; left: -5px; }
+.crop__frame i:nth-child(4) { right: -5px; bottom: -5px; }
+
+/* The size of a full disk view on a screen */
+.sizer {
+  --size: 78;
+  display: grid;
+  gap: 16px;
+  width: min(100%, 320px);
+}
+
+.screen {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: #000;
+  box-shadow: 0 18px 40px rgb(0 0 0 / 0.4);
+  aspect-ratio: 16 / 10;
+}
+
+.screen__menubar {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 7%;
+  background: rgb(255 255 255 / 0.13);
+}
+
+.screen__stage {
+  position: absolute;
+  inset: 7% 0 19%;
+}
+
+.screen__stage img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: auto;
+  height: calc(var(--size) * 1%);
+  border-radius: 50%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+}
+
+.screen__dock {
+  position: absolute;
+  bottom: 4%;
+  left: 50%;
+  display: flex;
+  gap: 4px;
+  height: 12%;
+  padding: 1.6%;
+  border-radius: 7px;
+  background: rgb(255 255 255 / 0.14);
+  transform: translateX(-50%);
+}
+
+.screen__dock i {
+  height: 100%;
+  border-radius: 4px;
+  background: rgb(255 255 255 / 0.3);
+  aspect-ratio: 1;
+}
+
+[data-platform="windows"] .screen__stage {
+  inset: 0 0 11%;
+}
+
+.screen__taskbar {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  height: 11%;
+  padding: 1.6%;
+  background: rgb(255 255 255 / 0.13);
+}
+
+.screen__taskbar i {
+  height: 100%;
+  border-radius: 2px;
+  background: rgb(255 255 255 / 0.3);
+  aspect-ratio: 1;
+}
+
+.screen__taskbar i:first-child {
+  background: var(--accent);
+}
+
+.slider {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 3.2em;
+  align-items: center;
+  gap: 12px;
+  color: var(--text-soft);
+  font-size: 0.825rem;
+}
+
+.slider__value {
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.no-js .slider {
+  display: none;
+}
+
+.slider input {
+  width: 100%;
+  height: 20px;
+  margin: 0;
+  background: none;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+}
+
+.slider input::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: rgb(255 255 255 / 0.2);
+}
+
+.slider input::-moz-range-track {
+  height: 4px;
+  border-radius: 2px;
+  background: rgb(255 255 255 / 0.2);
+}
+
+.slider input::-webkit-slider-thumb {
+  width: 18px;
+  height: 18px;
+  margin-top: -7px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 6px rgb(0 0 0 / 0.5);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.slider input::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 6px rgb(0 0 0 / 0.5);
+}
+
+/* Which displays show SpaceEye: each can be switched on and off */
+.displays {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 16px;
+  width: 100%;
+}
+
+.display {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.display--large {
+  flex: 0 1 180px;
+}
+
+.display--small {
+  flex: 0 1 118px;
+}
+
+.display input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.display__screen {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: 9px;
+  background: linear-gradient(140deg, #3a3550, #1b2233 55%, #10131b);
+  box-shadow: 0 14px 30px rgb(0 0 0 / 0.35);
+  aspect-ratio: 16 / 10;
+}
+
+.display__screen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.45s ease;
+}
+
+.display input:not(:checked) ~ .display__screen img {
+  opacity: 0;
+}
+
+.display__name {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-soft);
+  font-size: 0.825rem;
+  white-space: nowrap;
+}
+
+.switch {
+  position: relative;
+  flex: none;
+  width: 30px;
+  height: 18px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.2);
+  transition: background-color 0.2s;
+}
+
+.switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.4);
+  transition: transform 0.2s var(--ease);
+}
+
+.display input:checked ~ .display__name .switch {
+  background: var(--accent-mid);
+}
+
+.display input:checked ~ .display__name .switch::after {
+  transform: translateX(12px);
+}
+
+.display input:focus-visible ~ .display__name .switch {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* 8. Mac and Windows ------------------------------------------------------- */
+
+#desktop .section__head {
+  margin-bottom: clamp(28px, 3.4vw, 40px);
+}
+
+#desktop .segmented {
+  margin-top: 8px;
+}
+
+.no-js #desktop .segmented {
+  display: none;
+}
+
+/* A desktop on each system, one on top of the other. Without the script to
+   switch between them, they follow one another instead. */
+.stage {
+  display: grid;
+  gap: 40px;
+  margin-bottom: clamp(44px, 5vw, 72px);
+}
+
+.js .stage__panel {
+  grid-area: 1 / 1;
+  transition: opacity 0.6s ease, visibility 0.6s;
+}
+
+.js[data-platform="mac"] .stage__panel[data-panel="windows"],
+.js[data-platform="windows"] .stage__panel[data-panel="mac"] {
+  visibility: hidden;
+  opacity: 0;
+}
+
+.stage__screen {
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: 18px;
+  background: #000;
+  box-shadow: 0 0 0 9px #000, 0 0 0 10px rgb(255 255 255 / 0.16), 0 40px 90px rgb(0 0 0 / 0.55),
+    0 0 140px rgb(47 126 240 / 0.16);
+  margin: 10px;
+}
+
+.stage__screen img {
+  width: 100%;
+  height: auto;
+}
+
+.stage__note {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 40px;
+  padding: 26px 10px 0;
+}
+
+.stage__note p {
+  color: var(--text-soft);
+  font-size: 1.05rem;
+}
+
+.stage__note b {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.stage__note .link {
+  white-space: nowrap;
+}
+
+.stage__note .badge {
+  flex: none;
+}
+
+@media (max-width: 720px) {
+  /* The corner of the desktop that has the window in it, large enough to see */
+  .stage__screen {
+    border-radius: 14px;
+    box-shadow: 0 0 0 6px #000, 0 0 0 7px rgb(255 255 255 / 0.16), 0 24px 60px rgb(0 0 0 / 0.5);
+    margin: 7px;
+    aspect-ratio: 5 / 6;
+  }
+
+  .stage__screen img {
+    height: 100%;
+    object-fit: cover;
+    object-position: 86% 0;
+  }
+
+  .stage__screen--windows img {
+    object-position: 100% 100%;
+  }
+
+  .stage__note {
+    display: grid;
+    justify-items: start;
+    padding: 22px 0 0;
+  }
+}
+
+/* 9. iPhone ---------------------------------------------------------------- */
+
+.widgets {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: 452px 372px;
+  gap: 16px;
+}
+
+.card--home {
+  grid-row: span 2;
+}
+
+.card--standby {
+  grid-column: span 2;
+}
+
+/* Text first, with a phone rising from the lower edge */
+.card--rise .card__body {
+  position: relative;
+  padding: 28px 28px 22px;
+}
+
+.card--rise .card__art {
+  position: relative;
+  align-items: start;
+  min-height: 0;
+  padding: 6px 28px 0;
+}
+
+.card--rise .phone {
+  position: absolute;
+  top: 6px;
+}
+
+.phone {
+  --phone: 288px;
+  position: relative;
+  width: var(--phone);
+  padding: calc(var(--phone) * 0.026);
+  border-radius: calc(var(--phone) * 0.163);
+  background: #000;
+  box-shadow: 0 0 0 1px #0b0c0f, 0 0 0 3px #6d7480, 0 0 0 4px #2a2e35, 0 30px 60px rgb(0 0 0 / 0.5);
+}
+
+/* The Dynamic Island */
+.phone::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--phone) * 0.056);
+  left: 50%;
+  width: calc(var(--phone) * 0.27);
+  height: calc(var(--phone) * 0.08);
+  border-radius: 999px;
+  background: #000;
+  transform: translateX(-50%);
+}
+
+.phone__screen {
+  overflow: hidden;
+  border-radius: calc(var(--phone) * 0.138);
+}
+
+.phone__screen img {
+  width: 100%;
+  height: auto;
+}
+
+.card--home .phone {
+  --phone: 314px;
+}
+
+.card__backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 40% 100%;
+}
+
+.card--zoom::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(to bottom, rgb(3 12 24 / 0.94) 0%, rgb(3 12 24 / 0.82) 26%, rgb(3 12 24 / 0) 62%);
+}
+
+.card--zoom .card__body {
+  z-index: 1;
+}
+
+.card--zoom .card__body p {
+  color: rgb(255 255 255 / 0.84);
+}
+
+.card--standby {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  background: #04070d url("/assets/img/iphone-horizon.webp") 50% 100% / cover no-repeat border-box;
+}
+
+.card--standby .card__body {
+  flex: 0 1 290px;
+}
+
+.card--standby .card__body p {
+  color: rgb(255 255 255 / 0.78);
+}
+
+/* An iPhone on its side, with the small widget next to the clock */
+.standby {
+  --standby: 420px;
+  display: grid;
+  flex: none;
+  grid-template-columns: 46% 1fr;
+  align-items: center;
+  justify-items: center;
+  width: var(--standby);
+  height: calc(var(--standby) * 0.468);
+  margin: 0 36px 56px 0;
+  border-radius: calc(var(--standby) * 0.082);
+  background: #000;
+  box-shadow: 0 0 0 1px #0b0c0f, 0 0 0 4px #6d7480, 0 0 0 5px #2a2e35, 0 30px 70px rgb(0 0 0 / 0.7),
+    0 0 110px rgb(70 140 220 / 0.25);
+}
+
+.standby img {
+  width: calc(var(--standby) * 0.365);
+  height: auto;
+  margin-left: 8%;
+}
+
+.standby__clock {
+  display: grid;
+  justify-items: center;
+  color: #ff5a4f;
+  font-size: calc(var(--standby) * 0.038);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.standby__clock b {
+  color: #fff;
+  font: 700 calc(var(--standby) * 0.152)/1.05 ui-rounded, "SF Pro Rounded", var(--font);
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 1100px) {
+  .widgets {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: none;
+    grid-auto-rows: 440px;
+  }
+
+  .card--home {
+    grid-row: auto;
+    grid-column: span 2;
+  }
+}
+
+/* As wide as the page, so the text goes beside the phone */
+@media (min-width: 721px) and (max-width: 1100px) {
+  .card--home {
+    flex-direction: row;
+  }
+
+  .card--home .card__body {
+    flex: 0 0 42%;
+    align-content: center;
+  }
+
+  .card--home .phone {
+    top: 34px;
+  }
+}
+
+@media (max-width: 720px) {
+  .widgets {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: auto;
+  }
+
+  .widgets > .card {
+    height: 440px;
+  }
+
+  .widgets > .card--home {
+    height: 600px;
+  }
+
+  .card--home .phone {
+    --phone: 288px;
+  }
+
+  .card--home,
+  .card--standby {
+    grid-column: auto;
+  }
+
+  .card--rise .card__body {
+    padding: 24px 22px 20px;
+  }
+
+  .card--standby {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    background-position: 62% 100%;
+  }
+
+  .card--standby .card__body {
+    flex: none;
+    padding-bottom: 24px;
+  }
+
+  .standby {
+    --standby: min(320px, 100vw - 2 * var(--gutter) - 48px);
+    align-self: center;
+    margin: 0;
+  }
+}
+
+/* 10. Satellites ----------------------------------------------------------- */
+
+.orbit {
+  --gap: clamp(16px, 2.6vw, 40px);
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--gap);
+}
+
+.satellite {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: 6px;
+  text-align: center;
+  container-type: inline-size;
+}
+
+.satellite__disk {
+  position: relative;
+  width: 100%;
+  max-width: 200px;
+  margin-bottom: 18px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #23406d, #0a1226 70%);
+  box-shadow: 0 0 60px rgb(47 126 240 / 0.16);
+  aspect-ratio: 1;
+}
+
+/* The ring they all sit on, drawn from one to the next */
+.satellite__disk::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: -1;
+  width: calc(100cqw + var(--gap));
+  height: 1px;
+  background: var(--line-strong);
+}
+
+.orbit {
+  position: relative;
+  z-index: 0;
+}
+
+.satellite:last-child .satellite__disk::before {
+  display: none;
+}
+
+.satellite__disk img {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.satellite__longitude {
+  color: var(--accent);
+  font: 500 0.75rem/1.2 var(--mono);
+  letter-spacing: 0.08em;
+}
+
+.satellite__name {
+  font-size: 1.15rem;
+}
+
+.satellite__covers {
+  max-width: 15em;
+  color: var(--text-soft);
+  font-size: 0.925rem;
+  line-height: 1.45;
+}
+
+.satellite__views {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.satellite__views li {
+  padding: 3px 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text-soft);
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+.orbit__note {
+  margin-top: clamp(32px, 4vw, 52px);
+  color: var(--text-faint);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+@media (max-width: 860px) {
+  .orbit {
+    grid-template-columns: none;
+    grid-auto-columns: min(46%, 220px);
+    grid-auto-flow: column;
+    margin: -48px calc(var(--gutter) * -1);
+    padding: 48px var(--gutter);
+    overflow-x: auto;
+    scroll-padding-inline: var(--gutter);
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+
+  .orbit::-webkit-scrollbar {
+    display: none;
+  }
+
+  .satellite {
+    scroll-snap-align: start;
+  }
+
+  .orbit__note {
+    text-align: left;
+  }
+}
+
+/* 11. Download, source, questions ------------------------------------------ */
+
+.downloads {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.download {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: 10px;
+  padding: 36px 28px 32px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.06), rgb(255 255 255 / 0.02));
+  text-align: center;
+  scroll-margin-top: calc(var(--nav-height) + 20px);
+}
+
+.download__icon {
+  width: 76px;
+  height: 76px;
+  margin-bottom: 6px;
+}
+
+.download__icon--ios {
+  border-radius: 22.5%;
+  box-shadow: 0 8px 20px rgb(0 0 0 / 0.4);
+  transform: scale(0.9);
+}
+
+.download p {
+  max-width: 26em;
+  color: var(--text-soft);
+}
+
+.download .badge,
+.download .soon {
+  margin-top: 12px;
+}
+
+.download .download__note {
+  margin-top: 6px;
+  color: var(--text-faint);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.download__note a {
+  color: var(--text-soft);
+  text-underline-offset: 0.2em;
+}
+
+.download__note a:hover {
+  color: var(--text);
+}
+
+.repos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.repo {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.06), rgb(255 255 255 / 0.02));
+  text-decoration: none;
+  transition: border-color 0.25s, transform 0.25s var(--ease);
+}
+
+.repo:hover {
+  border-color: var(--line-strong);
+  transform: translateY(-3px);
+}
+
+.repo__path {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-soft);
+  font-size: 1.2rem;
+  letter-spacing: -0.015em;
+}
+
+.repo__path .icon {
+  color: var(--text);
+  font-size: 1.3rem;
+}
+
+.repo__path b {
+  color: var(--text);
+  font-weight: 650;
+}
+
+.repo__tag {
+  margin-left: auto;
+}
+
+.repo__about {
+  color: var(--text-soft);
+}
+
+.repo__facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 18px;
+  margin-top: 6px;
+  color: var(--text-faint);
+  font-size: 0.875rem;
+}
+
+.repo__language {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--text-soft);
+}
+
+.repo__language::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.repo__language--typescript::before {
+  background: #3178c6;
+}
+
+.repo__language--swift::before {
+  background: #f05138;
+}
+
+.repo__facts .stars {
+  color: var(--text-soft);
+}
+
+.repos__more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin-top: 28px;
+  color: var(--text-soft);
+}
+
+.questions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 32px 48px;
+  align-items: start;
+}
+
+.questions .section__head {
+  margin-bottom: 0;
+}
+
+.faq {
+  border-top: 1px solid var(--line-strong);
+}
+
+.faq details {
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 22px 0;
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  list-style: none;
+  cursor: pointer;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary::after {
+  content: "";
+  flex: none;
+  width: 12px;
+  height: 12px;
+  background:
+    linear-gradient(currentColor, currentColor) center / 100% 1.5px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 1.5px 100% no-repeat;
+  color: var(--text-soft);
+  transition: transform 0.25s var(--ease);
+}
+
+.faq details[open] summary::after {
+  transform: rotate(45deg);
+}
+
+.faq summary:hover {
+  color: var(--accent);
+}
+
+.faq details p {
+  max-width: 40em;
+  padding: 0 0 24px;
+  color: var(--text-soft);
+  font-size: 1.05rem;
+}
+
+.faq details a {
+  color: var(--accent);
+  text-underline-offset: 0.2em;
+}
+
+@media (max-width: 860px) {
+  .downloads,
+  .repos,
+  .questions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* 12. Footer --------------------------------------------------------------- */
+
+.footer {
+  padding-block: 0 48px;
+  border-top: 1px solid var(--line);
+  background: var(--bg-raised);
+  color: var(--text-soft);
+  font-size: 0.925rem;
+}
+
+.thanks {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
+  gap: 12px 40px;
+  padding-block: 44px;
+  border-bottom: 1px solid var(--line);
+}
+
+.thanks__title {
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+}
+
+.thanks p {
+  max-width: 46em;
+  font-size: 1rem;
+}
+
+.thanks a,
+.footer__legal a {
+  color: var(--text);
+  text-decoration-color: rgb(255 255 255 / 0.35);
+  text-underline-offset: 0.2em;
+}
+
+.thanks a:hover,
+.footer__legal a:hover {
+  text-decoration-color: currentColor;
+}
+
+.footer__main {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr));
+  gap: 36px 32px;
+  padding-block: 48px;
+}
+
+.footer__about {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 12px;
+  color: var(--text-faint);
+}
+
+.footer__about .brand {
+  color: var(--text);
+}
+
+.footer__links {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 10px;
+}
+
+.footer__links h2 {
+  margin-bottom: 2px;
+  color: var(--text-faint);
+  font: 500 0.72rem/1.4 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.footer__links a {
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+.footer__links a:hover {
+  color: var(--text);
+}
+
+.footer__legal {
+  color: var(--text-faint);
+  font-size: 0.875rem;
+}
+
+@media (max-width: 860px) {
+  .thanks {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .footer__main {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .footer__about {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 520px) {
+  .footer__main {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* 13. Text pages (What's New, Privacy Policy) ------------------------------ */
+
+.page {
+  --width: 760px;
+  padding-block: calc(var(--nav-height) + clamp(48px, 8vw, 96px)) clamp(72px, 9vw, 120px);
+}
+
+.page__head {
+  margin-bottom: 40px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.page__head h1 {
+  font-size: clamp(2.4rem, 1.5rem + 3.6vw, 3.75rem);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+}
+
+.prose {
+  color: var(--text-soft);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+/* The page's own title stands in for the first heading of the text */
+.prose > h1:first-child {
+  display: none;
+}
+
+.prose > * + * {
+  margin-top: 1.1em;
+}
+
+.prose h1,
+.prose h2,
+.prose h3,
+.prose h4 {
+  color: var(--text);
+  text-wrap: balance;
+}
+
+.prose h2 {
+  margin-top: 2.2em;
+  padding-top: 1.4em;
+  border-top: 1px solid var(--line);
+  font-size: 1.75rem;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.prose h3 {
+  margin-top: 1.8em;
+  color: var(--accent);
+  font: 500 0.78rem/1.3 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.prose h4 {
+  margin-top: 1.6em;
+  font-size: 1.05rem;
+}
+
+.prose a {
+  color: var(--accent);
+  text-underline-offset: 0.2em;
+}
+
+.prose strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 1.3em;
+}
+
+.prose li + li,
+.prose li > ul,
+.prose li > ol {
+  margin-top: 0.45em;
+}
+
+.prose li::marker {
+  color: var(--text-faint);
+}
+
+.prose code {
+  padding: 0.15em 0.4em;
+  border-radius: 6px;
+  background: var(--surface-strong);
+  color: var(--text);
+  font: 0.9em var(--mono);
+}
+
+.prose pre {
+  padding: 16px 18px;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-small);
+  background: var(--surface);
+}
+
+.prose pre code {
+  padding: 0;
+  background: none;
+}
+
+.prose blockquote {
+  margin-inline: 0;
+  padding-left: 1em;
+  border-left: 2px solid var(--line-strong);
+}
+
+.prose hr {
+  height: 1px;
+  margin-block: 2.4em;
+  border: 0;
+  background: var(--line);
+}
+
+.prose img {
+  height: auto;
+  border-radius: var(--radius-small);
+}
+
+/* 14. Motion --------------------------------------------------------------- */
+
+/* Sections rise into place as they are scrolled to. The script adds the
+   class only once it is ready to show them again, so that nothing is left
+   hidden if it does not run. */
+.reveal-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+}
+
+.reveal-ready [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.bento > :nth-child(2),
+.trio > :nth-child(2),
+.widgets > :nth-child(2),
+.downloads > :nth-child(2),
+.repos > :nth-child(2) {
+  transition-delay: 0.08s;
+}
+
+.bento > :nth-child(4),
+.trio > :nth-child(3),
+.widgets > :nth-child(3),
+.downloads > :nth-child(3) {
+  transition-delay: 0.16s;
+}
+
+.bento > :nth-child(5) {
+  transition-delay: 0.24s;
+}
+
+@keyframes roam {
+  0%, 14% { transform: none; }
+  44%, 58% { transform: translate(24%, 90%); }
+  86%, 100% { transform: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .crop__frame {
+    animation: roam 16s var(--ease) infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 860px) {
+  .nav__links {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  /* The green light says it; the words would not fit beside the name */
+  .caption__prefix {
+    display: none;
+  }
+
+  .repo__tag {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 420px) {
+  .nav__github-label {
+    display: none;
+  }
+
+  .badges {
+    gap: 10px;
+  }
+
+  .badge {
+    --badge-height: 42px;
+  }
+}

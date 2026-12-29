@@ -1,0 +1,42 @@
+{%- comment -%}
+  The five satellites, in a row from west to east. With live imagery on, each
+  disk is that satellite's latest full disk view.
+{%- endcomment -%}
+<section class="section section--tinted" id="satellites">
+  <div class="container">
+    <header class="section__head" data-reveal>
+      <h2><span class="phrase">Five satellites,</span> <span class="phrase">one planet.</span></h2>
+      <p class="lead">
+        Each one keeps station 35,786&nbsp;km above the equator and turns with the Earth, so it
+        always looks down on the same side of it.
+        {%- if site.live_imagery %} Here is the latest view from each, west to east.{% endif %}
+      </p>
+    </header>
+
+    <ol class="orbit" role="list" data-reveal>
+      {%- for satellite in site.data.satellites %}
+      <li class="satellite">
+        <div class="satellite__disk">
+          {%- if site.live_imagery %}
+          <img src="{{ site.imagery_base }}/{{ satellite.path }}/thumbnail.jpg" alt="The Earth as {{ satellite.name }} sees it" loading="lazy" decoding="async">
+          {%- endif %}
+        </div>
+        <p class="satellite__longitude">{{ satellite.longitude }}</p>
+        <h3 class="satellite__name">{{ satellite.name }}</h3>
+        <p class="satellite__covers">{{ satellite.covers }}</p>
+        <ul class="satellite__views" role="list">
+          <li>Full Disk</li>
+          {%- for region in satellite.regions %}
+          <li>{{ region }}</li>
+          {%- endfor %}
+        </ul>
+      </li>
+      {%- endfor %}
+    </ol>
+
+    <p class="orbit__note" data-reveal>
+      GOES is operated by NOAA, Meteosat by EUMETSAT and Himawari by the Japan Meteorological
+      Agency.
+    </p>
+  </div>
+</section>

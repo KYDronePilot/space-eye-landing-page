@@ -1,0 +1,100 @@
+# Views offered in the picker at the top of the home page: a choice of regions
+# from around the world, and the full disk view of every satellite.
+#
+# They mirror the satellite config the apps download, so the names and the
+# paths on the imagery server are the ones used there. `kind` is `region` for
+# views that fill the screen and `full-disk` for views of the whole planet.
+# `full` is the file shown as the page's wallpaper: the smallest one that
+# still looks sharp, as bigger ones run to several megabytes.
+#
+# The picker ends its regions with "…and more". How many more is worked out
+# from the regions listed in satellites.yml.
+
+- id: continental-us
+  satellite: GOES-East
+  name: Continental US
+  kind: region
+  path: goes-16/continental-us
+  full: 2k.jpg
+  minutes: 20
+  default: true
+
+- id: northern-south-america
+  satellite: GOES-East
+  name: Northern South America
+  kind: region
+  path: goes-16/northern-south-america
+  full: 2k.jpg
+  minutes: 20
+
+- id: europe
+  satellite: Meteosat-12
+  name: Europe
+  kind: region
+  path: meteosat-11/europe
+  full: 2k.jpg
+  minutes: 15
+
+- id: east-asia
+  satellite: Himawari-9
+  name: East Asia
+  kind: region
+  path: himawari/east-asia
+  full: 2k.jpg
+  minutes: 20
+
+- id: australia
+  satellite: Himawari-9
+  name: Australia
+  kind: region
+  path: himawari/australia
+  full: 2k.jpg
+  minutes: 20
+
+- id: middle-east-south-asia
+  satellite: Meteosat-9
+  name: Middle East & South Asia
+  kind: region
+  path: meteosat-9/middle-east-south-asia
+  full: 2k.jpg
+  minutes: 15
+
+- id: goes-east-full-disk
+  satellite: GOES-East
+  name: Full Disk
+  kind: full-disk
+  path: goes-16/full-disk
+  full: 2k.jpg
+  minutes: 20
+
+- id: meteosat-12-full-disk
+  satellite: Meteosat-12
+  name: Full Disk
+  kind: full-disk
+  path: meteosat-11/full-disk
+  full: medium.jpg
+  minutes: 15
+
+- id: himawari-full-disk
+  satellite: Himawari-9
+  name: Full Disk
+  kind: full-disk
+  path: himawari/full-disk
+  full: 2k.jpg
+  minutes: 20
+
+- id: goes-west-full-disk
+  satellite: GOES-West
+  name: Full Disk
+  kind: full-disk
+  path: goes-17/full-disk
+  full: 2k.jpg
+  minutes: 20
+
+- id: meteosat-9-full-disk
+  satellite: Meteosat-9
+  name: Full Disk
+  kind: full-disk
+  path: meteosat-9/full-disk
+  full: small.jpg
+  minutes: 15

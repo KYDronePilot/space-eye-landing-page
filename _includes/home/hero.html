@@ -1,0 +1,142 @@
+{%- comment -%}
+  The top of the home page: the picture behind it is a satellite view, as it
+  would be on a desktop. It starts as the image that is part of the site and,
+  with live imagery on, changes to the latest one. The picker lets a visitor
+  try other views, the way they would choose one in the app.
+{%- endcomment -%}
+{%- assign default_view = site.data.views | where: 'default', true | first -%}
+<section class="hero" data-hero{% if site.live_imagery %} data-live{% endif %}>
+  <div class="hero__walls" aria-hidden="true">
+    <div class="wall is-shown">
+      <img
+        src="/assets/img/hero-continental-us-1920.webp"
+        srcset="/assets/img/hero-continental-us-960.webp 960w, /assets/img/hero-continental-us-1920.webp 1920w"
+        sizes="100vw" width="1920" height="1169" alt="" fetchpriority="high" decoding="async">
+    </div>
+    <div class="wall"><img alt=""></div>
+  </div>
+  <div class="hero__scrim" aria-hidden="true"></div>
+
+  <div class="container hero__inner">
+    <div class="hero__copy">
+      <p class="caption" data-caption>
+        <span class="caption__dot" aria-hidden="true"></span>
+        <span>
+          <span class="caption__prefix" data-caption-prefix hidden>Latest image · </span>
+          <span data-caption-text>{{ default_view.satellite }} · {{ default_view.name }}</span>
+        </span>
+      </p>
+      <h1 class="hero__title">Live Earth from space, on&nbsp;your&nbsp;desktop.</h1>
+      <p class="hero__lead">
+        {{ site.app_name }} keeps the latest image from a weather satellite on your Mac or
+        Windows desktop, with a new one every 15&nbsp;to&nbsp;20 minutes. Free and open source.
+      </p>
+
+      <div class="badges">
+        <a class="badge" href="{{ site.mac_app_store_link }}">
+          <img src="/assets/badges/mac-app-store.svg" width="156" height="40" alt="Download on the Mac App Store">
+        </a>
+        <a class="badge badge--microsoft" href="{{ site.microsoft_store_link | escape }}">
+          <img src="/assets/badges/microsoft-store.svg" width="161" height="44" alt="Download from the Microsoft Store">
+        </a>
+        {%- if site.iphone.available %}
+        <a class="badge" href="{{ site.iphone.link }}">
+          <img src="/assets/badges/app-store.svg" width="120" height="40" alt="Download {{ site.app_name }} for iPhone on the App Store">
+        </a>
+        {%- endif %}
+      </div>
+
+      <p class="hero__more">
+        {% if site.iphone.available %}New on iPhone:{% else %}Coming soon to iPhone:{% endif %}
+        <a href="#iphone">live Earth widgets {% include icon.html name="arrow-right" %}</a>
+      </p>
+    </div>
+
+    {%- if site.live_imagery %}
+    <div class="picker" data-picker data-filter="region">
+      <div class="picker__head">
+        <p class="picker__title">
+          <span class="picker__name">{{ site.app_name }}</span>
+          <span class="picker__hint">Pick a view</span>
+        </p>
+        <div class="segmented" role="group" aria-label="Views to show">
+          <button type="button" class="segmented__button" data-filter="region" aria-pressed="true">Regions</button>
+          <button type="button" class="segmented__button" data-filter="full-disk" aria-pressed="false">Full disk</button>
+        </div>
+      </div>
+
+      <ul class="picker__views" role="list">
+        {%- assign regions = site.data.views | where: 'kind', 'region' -%}
+        {%- assign full_disks = site.data.views | where: 'kind', 'full-disk' -%}
+        {%- assign regions_left = 0 | minus: regions.size -%}
+        {%- for satellite in site.data.satellites -%}
+          {%- assign regions_left = regions_left | plus: satellite.regions.size -%}
+        {%- endfor -%}
+        {%- for view in regions %}
+        <li data-kind="{{ view.kind }}">
+          <button
+            type="button" class="tile"
+            data-view="{{ view.id }}" data-kind="{{ view.kind }}"
+            data-thumb="{{ site.imagery_base }}/{{ view.path }}/thumbnail.jpg"
+            data-full="{{ site.imagery_base }}/{{ view.path }}/{{ view.full }}"
+            data-satellite="{{ view.satellite }}" data-name="{{ view.name }}" data-minutes="{{ view.minutes }}"
+            aria-pressed="{% if view.default %}true{% else %}false{% endif %}">
+            <img src="{{ site.imagery_base }}/{{ view.path }}/thumbnail.jpg" alt="" loading="lazy" decoding="async" onerror="this.hidden = true">
+            <span class="tile__label">
+              <span class="tile__satellite">{{ view.satellite }}</span>
+              <span class="tile__name">{{ view.name }}</span>
+            </span>
+            <span class="tile__check" aria-hidden="true">{% include icon.html name="check" %}</span>
+          </button>
+        </li>
+        {%- endfor %}
+        <li data-kind="region">
+          <a class="tile tile--more" href="#satellites">
+            <span class="tile__others" aria-hidden="true">
+              {%- assign others = 'goes-17/us-west-coast,goes-16/tropical-atlantic,meteosat-11/northern-africa,himawari/southeast-asia' | split: ',' -%}
+              {%- for path in others %}
+              <img src="{{ site.imagery_base }}/{{ path }}/thumbnail.jpg" alt="" loading="lazy" decoding="async" onerror="this.hidden = true">
+              {%- endfor %}
+            </span>
+            <span class="tile__label">
+              <span class="tile__name">…and {{ regions_left }} more</span>
+            </span>
+          </a>
+        </li>
+        {%- for view in full_disks %}
+        <li data-kind="{{ view.kind }}">
+          <button
+            type="button" class="tile"
+            data-view="{{ view.id }}" data-kind="{{ view.kind }}"
+            data-thumb="{{ site.imagery_base }}/{{ view.path }}/thumbnail.jpg"
+            data-full="{{ site.imagery_base }}/{{ view.path }}/{{ view.full }}"
+            data-satellite="{{ view.satellite }}" data-name="{{ view.name }}" data-minutes="{{ view.minutes }}"
+            aria-pressed="{% if view.default %}true{% else %}false{% endif %}">
+            <img src="{{ site.imagery_base }}/{{ view.path }}/thumbnail.jpg" alt="" loading="lazy" decoding="async" onerror="this.hidden = true">
+            <span class="tile__label">
+              <span class="tile__satellite">{{ view.satellite }}</span>
+              <span class="tile__name">{{ view.name }}</span>
+            </span>
+            <span class="tile__check" aria-hidden="true">{% include icon.html name="check" %}</span>
+          </button>
+        </li>
+        {%- endfor %}
+        <li>
+          <a class="tile tile--new" href="#own-views">
+            <span class="tile__plus" aria-hidden="true">+</span>
+            <span class="tile__label">
+              <span class="tile__satellite">Custom view</span>
+              <span class="tile__name">Crop your own</span>
+            </span>
+          </a>
+        </li>
+      </ul>
+
+      <p class="picker__status" role="status">
+        <span class="picker__dot" aria-hidden="true"></span>
+        <span data-picker-status>A new image every {{ default_view.minutes }} min</span>
+      </p>
+    </div>
+    {%- endif %}
+  </div>
+</section>

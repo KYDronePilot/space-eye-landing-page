@@ -1,0 +1,119 @@
+<section class="section" id="features">
+  <div class="container">
+    <header class="section__head" data-reveal>
+      <h2><span class="phrase">Pick a view.</span> <span class="phrase">{{ site.app_name }} does the rest.</span></h2>
+      <p class="lead">
+        Every 15 to 20 minutes it downloads the newest image from a weather satellite in
+        geostationary orbit and makes it your wallpaper.
+      </p>
+    </header>
+
+    <div class="bento">
+      <article class="card card--cadence" data-reveal>
+        <div class="card__art">
+          <div class="dayline" data-dayline>
+            <p class="dayline__count">
+              <strong data-dayline-count>72</strong>
+              <span data-dayline-label>new images a day</span>
+            </p>
+            <div class="dayline__ticks" aria-hidden="true">
+              {%- for i in (1..73) -%}<i></i>{%- endfor -%}
+            </div>
+            <div class="dayline__hours" aria-hidden="true">
+              <span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span>
+            </div>
+          </div>
+        </div>
+        <div class="card__body">
+          <h3>A new image every 20 minutes</h3>
+          <p>
+            Watch storms form, the sun rise over the ocean and night fall across the continents,
+            almost as they happen.
+          </p>
+        </div>
+      </article>
+
+      <article class="card card--views" data-reveal>
+        <div class="card__art">
+          {%- if site.live_imagery %}
+          <div class="disks" aria-hidden="true">
+            {%- for satellite in site.data.satellites %}
+            <span class="disks__disk"><img src="{{ site.imagery_base }}/{{ satellite.path }}/thumbnail.jpg" alt="" loading="lazy" decoding="async"></span>
+            {%- endfor %}
+          </div>
+          {%- else %}
+          <div class="disks disks--single" aria-hidden="true">
+            <span class="disks__disk"><img src="/assets/img/full-disk-goes-east.webp" alt="" loading="lazy" decoding="async"></span>
+          </div>
+          {%- endif %}
+        </div>
+        <div class="card__body">
+          <h3>19 views from 5 satellites</h3>
+          <p>The whole planet, or the region you live in.</p>
+          <a class="link" href="#satellites">Meet the satellites {% include icon.html name="arrow-down" %}</a>
+        </div>
+      </article>
+
+      <article class="card card--sharp" data-reveal>
+        <div class="card__art">
+          <div class="sizes" aria-hidden="true">
+            <span class="sizes__box"><b>7,200 px</b></span>
+            <span class="sizes__box"><b>4,800</b></span>
+            <span class="sizes__box"><b>2,400</b></span>
+          </div>
+        </div>
+        <div class="card__body">
+          <h3>Sharp on any display</h3>
+          <p>Images up to 7,200 pixels wide, chosen to suit the resolution of each display.</p>
+        </div>
+      </article>
+
+      <article class="card card--quiet" data-reveal>
+        <div class="card__art">
+          <div class="menu on-mac" aria-hidden="true">
+            <div class="menubar">
+              <span class="menubar__app">{% include icon.html name="eye" %}</span>
+              <span class="menubar__item menubar__item--wifi"></span>
+              <span class="menubar__item menubar__item--battery"></span>
+              <span class="menubar__clock" data-clock>9:41 AM</span>
+            </div>
+            <div class="menu__window"><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="menu menu--windows on-windows" aria-hidden="true">
+            <div class="menu__window"><i></i><i></i><i></i><i></i></div>
+            <div class="menubar">
+              {% include icon.html name="chevron-up" %}
+              <span class="menubar__app">{% include icon.html name="eye" %}</span>
+              <span class="menubar__item menubar__item--wifi"></span>
+              {% include icon.html name="volume" %}
+              <span class="menubar__item menubar__item--battery"></span>
+              <span class="menubar__clock"><span data-clock>9:41 AM</span><span data-date="numeric">12/28/2026</span></span>
+            </div>
+          </div>
+        </div>
+        <div class="card__body">
+          <h3>Out of your way</h3>
+          <p>
+            Lives in the menu bar on a Mac and in the notification area on Windows, and starts
+            when you log in, if you want it to.
+          </p>
+        </div>
+      </article>
+
+      <article class="card card--free" data-reveal>
+        <div class="card__art">
+          <ul class="checks" role="list">
+            <li>{% include icon.html name="check" %} No ads</li>
+            <li>{% include icon.html name="check" %} No accounts</li>
+            <li>{% include icon.html name="check" %} No in-app purchases</li>
+          </ul>
+        </div>
+        <div class="card__body">
+          <h3>Free and open source</h3>
+          <p>The source code of every {{ site.app_name }} app is on GitHub, for everyone.</p>
+          <a class="link" href="#open-source">See the code {% include icon.html name="arrow-down" %}</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>

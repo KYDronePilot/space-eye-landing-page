@@ -1,113 +1,68 @@
-# Automatic App Landing Page
-**Create and deploy an iOS app landing page on GitHub Pages in only five minutes.**
+# SpaceEye landing page
 
-Designed for GitHub Pages for super easy set up. 
+The site at [spaceeye.app](https://spaceeye.app), for
+[SpaceEye](https://github.com/KYDronePilot/SpaceEye) and the native Mac and iPhone
+apps in [SpaceEye-Swift](https://github.com/KYDronePilot/SpaceEye-Swift).
 
-🔧 Fork this repo
+It is a [Jekyll](https://jekyllrb.com) site with no build step of its own: the
+styles and the script are plain files, served as they are.
 
-🗝 Enter iOS App ID in `_config.yml`
+## Where things are
 
-📲 Upload video preview or screenshot
+| Path | What is in it |
+| --- | --- |
+| `_config.yml` | Links to the stores and repos, the app's name and description, and three switches (below) |
+| `_includes/home/` | The sections of the home page, one file each, in the order `index.html` lists them |
+| `_data/views.yml` | The views offered in the picker at the top of the home page |
+| `_data/satellites.yml` | The five satellites and what each one covers |
+| `_pages/` | What's New (the changelog of the SpaceEye repo, fetched when the site is built) and the privacy policy |
+| `assets/css/site.css` | The look of the whole site, with its colours and type at the top |
+| `assets/js/site.js` | The live imagery and the small working pictures; the page works without it |
+| `assets/img/`, `assets/badges/` | Images that are part of the site, and the stores' badges |
 
-🎨 Customise site in `_config.yml` (no HTML/CSS)
+## Switches
 
-📝 Write Privacy Policy as markdown in `privacypolicy.md`
+All are in `_config.yml`.
 
-🕒 Keep a changelog in `CHANGELOG.md`
+- `iphone.available`: set to `true` once SpaceEye for iPhone is out on the App
+  Store. Until then the site says it is coming soon. After, it shows the App
+  Store badge, Safari's own banner for the app on iPhones, and an answer for
+  people who have EarthWatch.
+- `live_imagery`: when `true`, the home page shows the latest satellite images
+  from `imagery_base`, the server the apps download them from. The picture
+  behind the top of the page starts as the one in `assets/img/` and changes to
+  the latest one once it has downloaded, so the page still looks right if the
+  server can't be reached. Set to `false` to use only the images in the site.
+- `show_github_stars`: when `true`, the visitor's browser asks GitHub's API how
+  many stars the SpaceEye repo has. Nothing is shown if no answer arrives.
 
-✅ Site becomes live at GitHub Pages repository URL, e.g. `https://your-username.github.io/your-repo-name/`.
+## Mac and Windows
 
-<img src="https://emilbaehr.com/files/jayson1.png" width="440"> <img src="https://emilbaehr.com/files/slor1.png" width="440">
+The page shows a visitor the kind of computer they have, Mac or Windows, and the
+switch in the "At home on Mac and Windows" section changes it. Which of the two
+is on show is the `data-platform` attribute of the page. Anything with the class
+`on-mac` or `on-windows` is only seen with that one.
 
+## Preview it
 
+```bash
+bundle install
+bundle exec jekyll serve
+```
 
+Then open <http://localhost:4000>.
 
-## Quick Start
+## Deploy
 
-### Step 1: Fork this repo.
-After forking the repo, your site will be live immediately on your personal Github Pages account, e.g. `https://yourusername.github.io/your-repo-name/`.
-
-*Make sure GitHub Pages is enabled for your repo. It might take some time for the site to propagate entirely.*
-
-
-
-### Step 2: Enter iOS App ID in `_config.yml`
-Enter your iOS app ID in the `ios_app_id` field and commit your changes. Your site will automatically rebuild with your app icon, name, price and link to App Store.
-
-You can go on with customising almost anything in the `_config.yml` file. 
-
-Things you can customise in `_config.yml`:
-- App Name
-- App Icon
-- App Description
-- App Price
-- App Store Link
-- Play Store Link
-- Press Kit Download Link
-- Cover Image
-- Cover Overlay Color
-- Background Color
-- Text Colors
-- iPhone Device Color
-- Your Name / Company Name
-- Link to Website
-- Social Links and Contact Info
-- Feature List (Title, text, icon)
-
-
-
-### Step 3: Add screenshot or video
-
-#### Adding a screenshot
-Upload a `.png` or `.jpg` of your app to the folder `assets/screenshot/`. The name does not matter. Be sure to delete the placeholder `yourscreenshot.png`.
-
-#### Adding video
-Upload your video to the folder `assets/videos/`. To have support for most browsers, you need to upload two files – one for Safari and one for Chrome/Firefox.
-
-Video formats supported by Chrome and Firefox:
-- `.webm`
-- `.ogg`
-
-Video formats supported by Safari:
-- `.mp4`
-- `.mov`
-
-#### Resolutions
-The videos and screenshots must have one of the following resolutions:
-- 828x1792
-- 1125x2436
-- 1242x2688
-
-
-
-### Step 4: Edit (or remove) Privacy Policy and Changelog
-Your site automatically includes pages for a Privacy Policy and a Changelog. Change the content of these pages by editing the `privacypolicy.md` and `CHANGELOG.md` files in the `_pages` directory.
-
-In each of the markdown files, you can set the `include_in_header:` value to either `true` or `false`. This determines if the page is included in the top navigation.
-By default, only the Changelog is included in the top navigation. The title of the navigation item can also be edited, by editing the `title:` in each markdown file.
-
-If you need to, you can create additional markdown based pages just by creating an `.md` file like the `privacypolicy.md` and `CHANGELOG.md` files in the `_pages` directory.
-
-**Please note:** The Privacy Policy and Changelog provided are written using dummy text, so please adapt each of them for your own app.
-You can also choose not to include these pages, by simple deleting the `privacypolicy.md` and `CHANGELOG.md` files.
-
-
-
-
-## Feedback
-If you have feedback regarding bugs or improvements, open an issue, @ me on Twitter or write me an email. You can find my contact info on my website.
-
-I'd love to see the sites you create using this little tool.
+Pushing to `master` builds the site and publishes it to the `gh-pages` branch,
+with the [workflow](.github/workflows/build-jekyll.yml) in this repo.
 
 ## Credits
-- [Jekyll](https://github.com/jekyll/jekyll)
-- [FontAwesome](https://fontawesome.github.io/Font-Awesome/)
 
-## Donations
-[Donations are welcome](https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=S8ZZT3JXJPN92&currency_code=USD&source=url)
-
-## Author
-[Emil Baehr](https://emilbaehr.com/)
-
-## License
-[MIT License](LICENSE)
+- The site began as Emil Baehr's
+  [Automatic App Landing Page](https://github.com/emilbaehr/automatic-app-landing-page)
+  template, which the [license](LICENSE) is from.
+- The full disk image of the Earth in `assets/img/` is a GOES-19 GeoColor image
+  from [NOAA STAR](https://www.star.nesdis.noaa.gov/star/index.php).
+- The pictures of the apps (`desktop-*` and `iphone-*` in `assets/img/`) are made
+  from the same captures as the screenshots in the stores.
