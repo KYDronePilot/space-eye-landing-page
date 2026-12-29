@@ -4,31 +4,66 @@ on:
   push:
     branches:
       - master
+  # Pull requests are built too, to find problems before they are merged, but
+  # they are not published
+  pull_request:
+
+permissions:
+  contents: read
+
+# Runs for the same branch wait for one another, so that an older build can't be
+# published over a newer one
+concurrency: ${{ github.workflow }}-${{ github.ref }}
 
 jobs:
-  build_and_deploy:
+  build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      # Use GitHub Actions' cache to cache dependencies on servers
-      - uses: actions/cache@v4
+      # Downloads a ready-made Ruby, then installs the gems of the Gemfile and
+      # caches them
+      - uses: ruby/setup-ruby@v1
         with:
-          path: vendor/bundle
-          key: ${{ runner.os }}-gems-${{ hashFiles('**/Gemfile.lock') }}
-          restore-keys: |
-            ${{ runner.os }}-gems-
+          ruby-version: '3.3'        # What GitHub Pages itself uses
+          bundler-cache: true
 
-      # Use GitHub Deploy Action to build and deploy to Github
-      - uses: jeffreytse/jekyll-deploy-action@v0.6.0
+      - name: Build the site
+        run: bundle exec jekyll build --trace
+        env:
+          JEKYLL_ENV: production
+
+      - uses: actions/upload-artifact@v7
         with:
-          provider: github
-          token: ${{ secrets.GITHUB_TOKEN }} # Use built-in GitHub token
-          repository: ''             # Default is current repository
-          branch: 'gh-pages'         # Default is gh-pages for github provider
-          jekyll_src: './'           # Default is root directory
-          jekyll_cfg: '_config.yml'  # Default is _config.yml
-          jekyll_baseurl: ''         # Default is according to _config.yml
-          bundler_ver: '2.4.22'      # Compatible with Ruby 2.7.8
-          cname: 'spaceeye.app'      # Default is to not use a cname
-          actor: ''                  # Default is the GITHUB_ACTOR
+          name: site
+          path: _site
+          if-no-files-found: error
+          retention-days: 7
+
+  deploy:
+    needs: build
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: site
+          path: site
+
+      # The branch only ever has one commit: the site as it was last built
+      - name: Publish to the gh-pages branch
+        working-directory: site
+        env:
+          TOKEN: ${{ github.token }}
+          CNAME: spaceeye.app
+        run: |
+          touch .nojekyll            # It is built already
+          echo "$CNAME" > CNAME
+          git init --quiet --initial-branch=gh-pages
+          git config user.name "$GITHUB_ACTOR"
+          git config user.email "$GITHUB_ACTOR@users.noreply.github.com"
+          git add --all
+          git commit --quiet --message "Build of $GITHUB_SHA"
+          git push --force "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git" gh-pages
