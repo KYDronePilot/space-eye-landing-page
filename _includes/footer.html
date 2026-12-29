@@ -1,52 +1,57 @@
-<footer>
-    {% if site.your_name %}
-    <p class="footerText">Made by {% if site.your_link %}<a href="{{ site.your_link }}">{% endif %}{{ site.your_name }}{% if site.your_link %}</a>{% endif %}{% if site.your_city %} in {{ site.your_city }}{% endif %}</p>
-    {% endif %}
-    <div class="footerIcons">
+<footer class="footer">
+  <div class="container">
+    <section class="thanks" id="acknowledgements" aria-labelledby="thanks-title">
+      <h2 class="thanks__title" id="thanks-title">Acknowledgements</h2>
+      <p>
+        Special thanks to <a href="https://www.star.nesdis.noaa.gov/star/index.php">NOAA STAR</a>
+        and the <a href="http://rammb.cira.colostate.edu/">Regional and Mesoscale Meteorology
+        Branch (RAMMB)</a> of NOAA/NESDIS (located at Colorado State University) for providing
+        the satellite imagery.
+      </p>
+    </section>
 
-        {% if site.facebook_username %}
-            <a href="https://facebook.com/{{ site.facebook_username }}">
-                <span class="fa-stack fa-1x">
-                    <i class="socialIconBack fas fa-circle fa-stack-2x"></i>
-                    <i class="socialIconTop fab fa-facebook fa-stack-1x"></i>
-                </span>
-            </a>
-        {% endif %}
+    <div class="footer__main">
+      <div class="footer__about">
+        <a class="brand" href="/" aria-label="{{ site.app_name }} home">
+          <img src="/assets/img/app-icon-128.png" width="32" height="32" alt="" loading="lazy">
+          <span>{{ site.app_name }}</span>
+        </a>
+        <p>{{ site.tagline }}</p>
+      </div>
 
-        {% if site.twitter_username %}
-            <a href="https://twitter.com/{{ site.twitter_username }}">
-                <span class="fa-stack fa-1x">
-                    <i class="socialIconBack fas fa-circle fa-stack-2x"></i>
-                    <i class="socialIconTop fab fa-twitter fa-stack-1x"></i>
-                </span>
-            </a>
-        {% endif %}
+      <nav class="footer__links" aria-labelledby="footer-get">
+        <h2 id="footer-get">Get it</h2>
+        <a href="{{ site.mac_app_store_link }}">Mac App Store</a>
+        <a href="{{ site.microsoft_store_link | escape }}">Microsoft Store</a>
+        {%- if site.iphone.available %}
+        <a href="{{ site.iphone.link }}">App Store for iPhone</a>
+        {%- endif %}
+        <a href="{{ site.repos.main.releases_link }}">GitHub releases</a>
+      </nav>
 
-        {% if site.github_username %}
-            <a href="https://github.com/{{ site.github_username }}">
-                <span class="fa-stack fa-1x">
-                    <i class="socialIconBack fas fa-circle fa-stack-2x"></i>
-                    <i class="socialIconTop fab fa-github fa-stack-1x"></i>
-                </span>
-            </a>
-        {% endif %}
+      <nav class="footer__links" aria-labelledby="footer-source">
+        <h2 id="footer-source">Source</h2>
+        <a href="{{ site.repos.main.link }}">{{ site.repos.main.name }}</a>
+        <a href="{{ site.repos.swift.link }}">{{ site.repos.swift.name }}</a>
+        <a href="{{ site.repos.main.issues_link }}">Report an issue</a>
+      </nav>
 
-        {% if site.email_address %}
-            <a href="mailto:{{ site.email_address }}">
-                <span class="fa-stack fa-1x">
-                    <i class="socialIconBack fas fa-circle fa-stack-2x"></i>
-                    <i class="socialIconTop fas fa-envelope fa-stack-1x"></i>
-                </span>
-            </a>
-        {% endif %}
-
+      <nav class="footer__links" aria-labelledby="footer-more">
+        <h2 id="footer-more">More</h2>
+        {%- for p in site.pages %}
+        <a href="{{ p.url | relative_url }}">{{ p.title }}</a>
+        {%- endfor %}
+        {%- if site.email_address %}
+        <a href="mailto:{{ site.email_address }}">Email</a>
+        {%- endif %}
+      </nav>
     </div>
-    <div class="footerLinks">
-        {% for page in site.pages %}
-            <a href="{{ page.url | relative_url }}" target="_self">{{ page.title }}</a>
-        {% endfor %}
-        {% if site.presskit_download_link %}
-            <a href="{{ site.presskit_download_link }}">Press Kit</a>
-        {% endif %}
-    </div>
+
+    <p class="footer__legal">
+      {%- if site.your_name -%}
+      Made by {% if site.your_link %}<a href="{{ site.your_link }}">{{ site.your_name }}</a>{% else %}{{ site.your_name }}{% endif %}.
+      {% endif -%}
+      {{ site.app_name }} is released under the MIT License.
+    </p>
+  </div>
 </footer>

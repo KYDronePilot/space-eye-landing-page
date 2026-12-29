@@ -1,0 +1,54 @@
+# The satellites SpaceEye's views come from, from west to east.
+#
+# `longitude` is where each one is stationed over the equator, as the apps
+# have it. `path` is the folder of its full disk view on the imagery server,
+# and `regions` are the closer views it provides besides the full disk.
+
+- name: GOES-West
+  operator: NOAA
+  longitude: 137.2°W
+  covers: The Pacific and the west of the Americas
+  path: goes-17/full-disk
+  regions:
+    - US West Coast
+    - Tropical Pacific
+    - Northern Pacific
+
+- name: GOES-East
+  operator: NOAA
+  longitude: 75.2°W
+  covers: The Americas and the Atlantic
+  path: goes-16/full-disk
+  regions:
+    - Continental US
+    - Tropical Atlantic
+    - Northern South America
+    - Southern South America
+
+- name: Meteosat-12
+  operator: EUMETSAT
+  longitude: 0°
+  covers: Europe and Africa
+  path: meteosat-11/full-disk
+  regions:
+    - Europe
+    - Northern Africa
+    - Southern Africa
+
+- name: Meteosat-9
+  operator: EUMETSAT
+  longitude: 45.5°E
+  covers: The Indian Ocean, Africa and the Middle East
+  path: meteosat-9/full-disk
+  regions:
+    - Middle East & South Asia
+
+- name: Himawari-9
+  operator: JMA
+  longitude: 140.7°E
+  covers: East Asia, Australia and the western Pacific
+  path: himawari/full-disk
+  regions:
+    - Australia
+    - East Asia
+    - Southeast Asia

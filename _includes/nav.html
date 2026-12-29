@@ -1,0 +1,35 @@
+{%- comment -%}
+  Links to parts of the home page work from the other pages too.
+{%- endcomment -%}
+{%- if page.url == '/' -%}{%- assign home = '' -%}{%- else -%}{%- assign home = '/' -%}{%- endif -%}
+<header class="nav">
+  <div class="container nav__inner">
+    <a class="brand" href="/" aria-label="{{ site.app_name }} home">
+      <img src="/assets/img/app-icon-128.png" width="32" height="32" alt="">
+      <span>{{ site.app_name }}</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Main">
+      <a href="{{ home }}#features">Features</a>
+      <a href="{{ home }}#desktop">Mac &amp; Windows</a>
+      <a href="{{ home }}#iphone">iPhone</a>
+      <a href="{{ home }}#satellites">Satellites</a>
+      {%- for p in site.pages -%}
+        {%- if p.include_in_header == true %}
+      <a href="{{ p.url | relative_url }}"{% if p.url == page.url %} aria-current="page"{% endif %}>{{ p.title }}</a>
+        {%- endif -%}
+      {%- endfor %}
+    </nav>
+
+    <div class="nav__actions">
+      <a class="nav__github" href="{{ site.repos.main.link }}" aria-label="{{ site.repos.main.name }} on GitHub">
+        {% include icon.html name="github" %}
+        <span class="nav__github-label">GitHub</span>
+        {%- if site.show_github_stars %}
+        <span class="stars" data-github-stars="{{ site.repos.main.slug }}" hidden>{% include icon.html name="star" %}<span data-count></span></span>
+        {%- endif %}
+      </a>
+      <a class="btn btn--primary btn--small" href="{{ home }}#download">Download</a>
+    </div>
+  </div>
+</header>

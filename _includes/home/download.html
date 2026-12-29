@@ -1,0 +1,53 @@
+<section class="section" id="download">
+  <div class="container">
+    <header class="section__head section__head--center" data-reveal>
+      <h2>Get {{ site.app_name }}</h2>
+      <p class="lead">Free, with no ads and no accounts.</p>
+    </header>
+
+    <div class="downloads">
+      <article class="download" data-reveal>
+        <img class="download__icon" src="/assets/img/app-icon-256.png" width="72" height="72" alt="" loading="lazy">
+        <h3>{{ site.app_name }} for Mac</h3>
+        <p>The native Mac app, from the Mac App Store. Updates arrive through the store.</p>
+        <a class="badge" href="{{ site.mac_app_store_link }}">
+          <img src="/assets/badges/mac-app-store.svg" width="156" height="40" alt="Download on the Mac App Store" loading="lazy">
+        </a>
+        <p class="download__note">
+          {{ site.mac_requirement }}. There is also a
+          <a href="{{ site.repos.main.releases_link }}">direct download on GitHub</a>, for macOS 13
+          or later.
+        </p>
+      </article>
+
+      <article class="download" data-reveal>
+        <img class="download__icon" src="/assets/img/app-icon-256.png" width="72" height="72" alt="" loading="lazy">
+        <h3>{{ site.app_name }} for Windows</h3>
+        <p>From the Microsoft Store. You don’t need a Microsoft account to download it.</p>
+        <a class="badge badge--microsoft" href="{{ site.microsoft_store_link | escape }}">
+          <img src="/assets/badges/microsoft-store.svg" width="161" height="44" alt="Download from the Microsoft Store" loading="lazy">
+        </a>
+        <p class="download__note">
+          {{ site.windows_requirement }}. There is also an
+          <a href="{{ site.repos.main.releases_link }}">installer on GitHub</a>. Windows will warn
+          that it could be dangerous, and <a href="{{ site.windows_installer_guide_link }}">the
+          guide</a> shows how to carry on.
+        </p>
+      </article>
+
+      <article class="download" data-reveal>
+        <img class="download__icon download__icon--ios" src="/assets/img/app-icon-iphone-256.png" width="72" height="72" alt="" loading="lazy">
+        <h3>{{ site.app_name }} for iPhone</h3>
+        <p>Live views of the Earth in widgets, for your Home Screen, Lock Screen and StandBy.</p>
+        {%- if site.iphone.available %}
+        <a class="badge" href="{{ site.iphone.link }}">
+          <img src="/assets/badges/app-store.svg" width="120" height="40" alt="Download {{ site.app_name }} for iPhone on the App Store" loading="lazy">
+        </a>
+        {%- else %}
+        <p class="soon">Coming soon to the App Store</p>
+        {%- endif %}
+        <p class="download__note">{{ site.iphone.requirement }}</p>
+      </article>
+    </div>
+  </div>
+</section>
