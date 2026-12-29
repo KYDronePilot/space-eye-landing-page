@@ -55,7 +55,9 @@ Then open <http://localhost:4000>.
 ## Deploy
 
 Pushing to `master` builds the site and publishes it to the `gh-pages` branch,
-with the [workflow](.github/workflows/build-jekyll.yml) in this repo.
+with the [workflow](.github/workflows/build-jekyll.yml) in this repo. Pull
+requests are built as well, but not published. The built site is attached to
+each run for a week, as an artifact named `site`.
 
 ## Credits
 
