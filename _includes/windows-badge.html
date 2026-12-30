@@ -1,0 +1,14 @@
+{%- comment -%}
+  The badge that gets the Windows app: the Microsoft Store's, or the one for
+  the latest release on GitHub while `microsoft_store_available` is false in
+  _config.yml. Usage: {% include windows-badge.html lazy=true %}
+{%- endcomment -%}
+{%- if site.microsoft_store_available -%}
+<a class="badge badge--microsoft" href="{{ site.microsoft_store_link | escape }}">
+  <img src="/assets/badges/microsoft-store.svg" width="161" height="44" alt="Download from the Microsoft Store"{% if include.lazy %} loading="lazy"{% endif %}>
+</a>
+{%- else -%}
+<a class="badge" href="{{ site.repos.main.releases_link }}">
+  <img src="/assets/badges/github-windows.svg" width="157" height="40" alt="Download for Windows on GitHub"{% if include.lazy %} loading="lazy"{% endif %}>
+</a>
+{%- endif -%}

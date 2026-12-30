@@ -24,7 +24,9 @@
       <nav class="footer__links" aria-labelledby="footer-get">
         <h2 id="footer-get">Get it</h2>
         <a href="{{ site.mac_app_store_link }}">Mac App Store</a>
+        {%- if site.microsoft_store_available %}
         <a href="{{ site.microsoft_store_link | escape }}">Microsoft Store</a>
+        {%- endif %}
         {%- if site.iphone.available %}
         <a href="{{ site.iphone.link }}">App Store for iPhone</a>
         {%- endif %}
