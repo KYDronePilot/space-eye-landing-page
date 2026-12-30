@@ -23,15 +23,24 @@
       <article class="download" data-reveal>
         <img class="download__icon" src="/assets/img/app-icon-256.png" width="72" height="72" alt="" loading="lazy">
         <h3>{{ site.app_name }} for Windows</h3>
+        {%- if site.microsoft_store_available %}
         <p>From the Microsoft Store. You don’t need a Microsoft account to download it.</p>
-        <a class="badge badge--microsoft" href="{{ site.microsoft_store_link | escape }}">
-          <img src="/assets/badges/microsoft-store.svg" width="161" height="44" alt="Download from the Microsoft Store" loading="lazy">
-        </a>
+        {%- else %}
+        <p>
+          Choose the .exe file in the latest release. {{ site.app_name }} then keeps itself up
+          to date.
+        </p>
+        {%- endif %}
+        {% include windows-badge.html lazy=true %}
         <p class="download__note">
-          {{ site.windows_requirement }}. There is also an
+          {{ site.windows_requirement }}.
+          {%- if site.microsoft_store_available %} There is also an
           <a href="{{ site.repos.main.releases_link }}">installer on GitHub</a>. Windows will warn
-          that it could be dangerous, and <a href="{{ site.windows_installer_guide_link }}">the
-          guide</a> shows how to carry on.
+          that it could be dangerous, and
+          {%- else %} Windows will warn that the installer could be dangerous, because it isn’t
+          signed, and
+          {%- endif %} <a href="{{ site.windows_installer_guide_link }}">the guide</a> shows how to
+          carry on.
         </p>
       </article>
 

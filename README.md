@@ -13,19 +13,22 @@ styles and the script are plain files, served as they are.
 
 | Path | What is in it |
 | --- | --- |
-| `_config.yml` | Links to the stores and repos, the app's name and description, and three switches (below) |
+| `_config.yml` | Links to the stores and repos, the app's name and description, and four switches (below) |
 | `_includes/home/` | The sections of the home page, one file each, in the order `index.html` lists them |
 | `_data/views.yml` | The views offered in the picker at the top of the home page |
 | `_data/satellites.yml` | The five satellites and what each one covers |
 | `_pages/` | What's New (the changelog of the SpaceEye repo, fetched when the site is built) and the privacy policy |
 | `assets/css/site.css` | The look of the whole site, with its colours and type at the top |
 | `assets/js/site.js` | The live imagery and the small working pictures; the page works without it |
-| `assets/img/`, `assets/badges/` | Images that are part of the site, and the stores' badges |
+| `assets/img/`, `assets/badges/` | Images that are part of the site, and the badges of the stores and GitHub |
 
 ## Switches
 
 All are in `_config.yml`.
 
+- `microsoft_store_available`: set to `true` to offer the Windows app in the
+  Microsoft Store. While it is `false`, the site doesn't mention the store: a
+  GitHub badge takes the place of the store's, and goes to the latest release.
 - `iphone.available`: set to `true` once SpaceEye for iPhone is out on the App
   Store. Until then the site says it is coming soon. After, it shows the App
   Store badge, Safari's own banner for the app on iPhones, and an answer for

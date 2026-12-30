@@ -56,9 +56,7 @@
             The original {{ site.app_name }}, built with Electron and TypeScript.
             <a class="link" href="{{ site.repos.main.link }}">Read the source {% include icon.html name="arrow-up-right" %}</a>
           </p>
-          <a class="badge badge--microsoft" href="{{ site.microsoft_store_link | escape }}">
-            <img src="/assets/badges/microsoft-store.svg" width="161" height="44" alt="Download from the Microsoft Store" loading="lazy">
-          </a>
+          {% include windows-badge.html lazy=true %}
         </figcaption>
       </figure>
     </div>

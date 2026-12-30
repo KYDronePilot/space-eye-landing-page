@@ -36,9 +36,7 @@
         <a class="badge" href="{{ site.mac_app_store_link }}">
           <img src="/assets/badges/mac-app-store.svg" width="156" height="40" alt="Download on the Mac App Store">
         </a>
-        <a class="badge badge--microsoft" href="{{ site.microsoft_store_link | escape }}">
-          <img src="/assets/badges/microsoft-store.svg" width="161" height="44" alt="Download from the Microsoft Store">
-        </a>
+        {% include windows-badge.html %}
         {%- if site.iphone.available %}
         <a class="badge" href="{{ site.iphone.link }}">
           <img src="/assets/badges/app-store.svg" width="120" height="40" alt="Download {{ site.app_name }} for iPhone on the App Store">

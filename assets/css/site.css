@@ -346,7 +346,8 @@ button {
 
 /* The stores' own badges, shown as they come. Apple's is 40 units tall;
    Microsoft's is 42 inside a 1 unit margin, which is trimmed off here so
-   that the two stand the same height. */
+   that the two stand the same height. GitHub has none, so the one for it was
+   drawn for this site, in the shape of Apple's. */
 .badges {
   display: flex;
   flex-wrap: wrap;
