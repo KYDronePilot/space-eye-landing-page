@@ -24,7 +24,7 @@ mac_requirement: macOS 12 or later
 # Set to true to offer the Windows app in the Microsoft Store. While false, the
 # site doesn't mention the store, and sends people to the latest release on
 # GitHub instead.
-microsoft_store_available: false
+microsoft_store_available: true
 microsoft_store_link: https://www.microsoft.com/store/apps/9NF3WZ8TT6MN?cid=storebadge&ocid=badge
 windows_requirement: Windows 10 or later
 # From its second step, about the warnings: the first is to download the installer
