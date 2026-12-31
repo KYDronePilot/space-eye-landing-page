@@ -29,10 +29,10 @@ All are in `_config.yml`.
 - `microsoft_store_available`: set to `true` to offer the Windows app in the
   Microsoft Store. While it is `false`, the site doesn't mention the store: a
   GitHub badge takes the place of the store's, and goes to the latest release.
-- `iphone.available`: set to `true` once SpaceEye for iPhone is out on the App
-  Store. Until then the site says it is coming soon. After, it shows the App
-  Store badge, Safari's own banner for the app on iPhones, and an answer for
-  people who have EarthWatch.
+- `iphone.available`: set to `true` to offer SpaceEye for iPhone on the App
+  Store, with the store's badge, Safari's own banner for the app on iPhones, and
+  an answer for people who have EarthWatch. While it is `false`, the site says
+  the app is coming soon.
 - `live_imagery`: when `true`, the home page shows the latest satellite images
   from `imagery_base`, the server the apps download them from. The picture
   behind the top of the page starts as the one in `assets/img/` and changes to
