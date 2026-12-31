@@ -19,7 +19,7 @@ url: https://spaceeye.app
 #
 # The Mac and iPhone apps are one listing on the App Store, so the end of each
 # link says which of the two to open.
-mac_app_store_link: https://apps.apple.com/app/id1539851747?mt=12
+mac_app_store_link: https://apps.apple.com/app/id1539851747?platform=mac
 mac_requirement: macOS 12 or later
 # Set to true to offer the Windows app in the Microsoft Store. While false, the
 # site doesn't mention the store, and sends people to the latest release on
@@ -32,10 +32,10 @@ windows_installer_guide_link: https://github.com/KYDronePilot/SpaceEye/wiki/Inst
 
 # The iPhone app
 iphone:
-  # Set to true once it is out on the App Store. Until then the site says it is
-  # coming soon. After, it has the App Store badge everywhere the others have
-  # theirs, and Safari on an iPhone shows its own banner for the app.
-  available: false
+  # Set to true to offer the app on the App Store: it has the store's badge
+  # everywhere the others have theirs, and Safari on an iPhone shows its own
+  # banner for the app. While false, the site says it is coming soon.
+  available: true
   app_id: 1539851747
   link: https://apps.apple.com/app/id1539851747?platform=iphone
   requirement: iOS 17 or later
