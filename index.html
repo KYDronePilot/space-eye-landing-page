@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js" data-platform="mac">
+  <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SpaceEye: Live satellite wallpaper for Mac and Windows</title>
+  <meta name="description" content="SpaceEye keeps the latest image of the Earth from a weather satellite on your desktop, with a new one every 15 to 20 minutes. Free and open source, for Mac and Windows. Also on iPhone, as widgets.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#05070c">
+  <link rel="canonical" href="https://spaceeye.app/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SpaceEye">
+  <meta property="og:title" content="SpaceEye: Live satellite wallpaper for Mac and Windows">
+  <meta property="og:description" content="SpaceEye keeps the latest image of the Earth from a weather satellite on your desktop, with a new one every 15 to 20 minutes. Free and open source, for Mac and Windows. Also on iPhone, as widgets.">
+  <meta property="og:url" content="https://spaceeye.app/">
+  <meta property="og:image" content="https://spaceeye.app/assets/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A live satellite view of the continental United States, with the words: Live Earth from space, on your desktop.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="apple-itunes-app" content="app-id=1539851747">
+
+  <link rel="icon" type="image/png" href="/assets/img/favicon-48.png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="preload" as="image" type="image/webp" href="/assets/img/hero-continental-us-1920.webp" imagesrcset="/assets/img/hero-continental-us-960.webp 960w, /assets/img/hero-continental-us-1920.webp 1920w" imagesizes="100vw" fetchpriority="high">
+  <link rel="preconnect" href="https://imagery.spaceeye.app">
+
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261231180110">
+  <script>
+    // Before anything is drawn: that there is a script, and whether to show Windows or a Mac
+    document.documentElement.className = 'js';
+    if (/Windows/.test(navigator.userAgent)) document.documentElement.dataset.platform = 'windows';
+  </script>
+  <script src="/assets/js/site.js?v=20261231180110" defer></script>
+</head>
+
+
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="nav">
+  <div class="container nav__inner">
+    <a class="brand" href="/" aria-label="SpaceEye home">
+      <img src="/assets/img/app-icon-128.png" width="32" height="32" alt="">
+      <span>SpaceEye</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Main">
+      <a href="#features">Features</a>
+      <a href="#desktop">Mac &amp; Windows</a>
+      <a href="#iphone">iPhone</a>
+      <a href="#satellites">Satellites</a>
+      <a href="/changelog/">What's New</a>
+    </nav>
+
+    <div class="nav__actions">
+      <a class="nav__github" href="https://github.com/KYDronePilot/SpaceEye" aria-label="SpaceEye on GitHub">
+        <svg class="icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        <span class="nav__github-label">GitHub</span>
+        <span class="stars" data-github-stars="KYDronePilot/SpaceEye" hidden><svg class="icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 .9l2.1 4.5 4.9.6-3.6 3.4.9 4.9L8 11.9l-4.3 2.4.9-4.9L1 6l4.9-.6z"/></svg><span data-count></span></span>
+      </a>
+      <a class="btn btn--primary btn--small" href="#download">Download</a>
+    </div>
+  </div>
+</header>
+
+
+    <main id="main">
+      <section class="hero" data-hero data-live>
+  <div class="hero__walls" aria-hidden="true">
+    <div class="wall is-shown">
+      <img
+        src="/assets/img/hero-continental-us-1920.webp"
+        srcset="/assets/img/hero-continental-us-960.webp 960w, /assets/img/hero-continental-us-1920.webp 1920w"
+        sizes="100vw" width="1920" height="1169" alt="" fetchpriority="high" decoding="async">
+    </div>
+    <div class="wall"><img alt=""></div>
+  </div>
+  <div class="hero__scrim" aria-hidden="true"></div>
+
+  <div class="container hero__inner">
+    <div class="hero__copy">
+      <p class="caption" data-caption>
+        <span class="caption__dot" aria-hidden="true"></span>
+        <span>
+          <span class="caption__prefix" data-caption-prefix hidden>Latest image · </span>
+          <span data-caption-text>GOES-East · Continental US</span>
+        </span>
+      </p>
+      <h1 class="hero__title">Live Earth from space, on&nbsp;your&nbsp;desktop.</h1>
+      <p class="hero__lead">
+        SpaceEye keeps the latest image from a weather satellite on your Mac or
+        Windows desktop, with a new one every 15&nbsp;to&nbsp;20 minutes. Free and open source.
+      </p>
+
+      <div class="badges">
+        <a class="badge" href="https://apps.apple.com/app/id1539851747?platform=mac">
+          <img src="/assets/badges/mac-app-store.svg" width="156" height="40" alt="Download on the Mac App Store">
+        </a>
+        <a class="badge badge--microsoft" href="https://www.microsoft.com/store/apps/9NF3WZ8TT6MN?cid=storebadge&amp;ocid=badge">
+  <img src="/assets/badges/microsoft-store.svg" width="161" height="44" alt="Download from the Microsoft Store">
+</a>
+        <a class="badge" href="https://apps.apple.com/app/id1539851747?platform=iphone">
+          <img src="/assets/badges/app-store.svg" width="120" height="40" alt="Download SpaceEye for iPhone on the App Store">
+        </a>
+      </div>
+
+      <p class="hero__more">
+        New on iPhone:
+        <a href="#iphone">live Earth widgets <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      </p>
+    </div>
+    <div class="picker" data-picker data-filter="region">
+      <div class="picker__head">
+        <p class="picker__title">
+          <span class="picker__name">SpaceEye</span>
+          <span class="picker__hint">Pick a view</span>
+        </p>
+        <div class="segmented" role="group" aria-label="Views to show">
+          <button type="button" class="segmented__button" data-filter="region" aria-pressed="true">Regions</button>
+          <button type="button" class="segmented__button" data-filter="full-disk" aria-pressed="false">Full disk</button>
+        </div>
+      </div>
+
+      <ul class="picker__views" role="list">
+        <li data-kind="region">
+          <button
+            type="button" class="tile"
+            data-view="continental-us" data-kind="region"
+            data-thumb="https://imagery.spaceeye.app/goes-16/continental-us/thumbnail.jpg"
+            data-full="https://imagery.spaceeye.app/goes-16/continental-us/2k.jpg"
+            data-satellite="GOES-East" data-name="Continental US" data-minutes="20"
+            aria-pressed="true">
+            <img src="https://imagery.spaceeye.app/goes-16/continental-us/thumbnail.jpg" alt="" loading="lazy" decoding="async" onerror="this.hidden = true">
+            <span class="tile__label">
+              <span class="tile__satellite">GOES-East</span>
+              <span class="tile__name">Continental US</span>
+            </span>
+            <span class="tile__check" aria-hidden="true"><svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span>
+          </button>
+        </li>
+        <li data-kind="region">
+          <button
+            type="button" class="tile"
+            data-view="northern-south-america" data-kind="region"
+            data-thumb="https://imagery.spaceeye.app/goes-16/northern-south-america/thumbnail.jpg"
+            data-full="https://imagery.spaceeye.app/goes-16/northern-south-america/2k.jpg"
+            data-satellite="GOES-East" data-name="Northern South America" data-minutes="20"
+            aria-pressed="false">
+            <img src="https://imagery.spaceeye.app/goes-16/northern-south-america/thumbnail.jpg" alt="" loading="lazy" decoding="async" onerror="this.hidden = true">
+            <span class="tile__label">
+              <span class="tile__satellite">GOES-East</span>
+              <span class="tile__name">Northern South America</span>
+            </span>
+            <span class="tile__check" aria-hidden="true"><svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span>
+          </button>
+        </li>
+        <li data-kind="region">
+          <button
+            type="button" class="tile"
+            data-view="europe" data-kind="region"
+            data-thumb="https://imagery.spaceeye.app/meteosat-11/europe/thumbnail.jpg"
+            data-full="https://imagery.spaceeye.app/meteosat-11/europe/2k.jpg"
+            data-satellite="Meteosat-12" data-name="Europe" data-minutes="15"
+            aria-pressed="false">
+            <img src="https://imagery.spaceeye.app/meteosat-11/europe/thumbnail.jpg" alt="" loading="lazy" decoding="async" onerror="this.hidden = true">
+            <span class="tile__label">
+              <span class="tile__satellite">Meteosat-12</span>
+              <span class="tile__name">Europe</span>
+            </span>
+            <span class="tile__check" aria-hidden="true"><svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span>
+          </button>
+        </li>
+        <li data-kind="region">
+          <button
+            type="button" class="tile"
+            data-view="east-asia" data-kind="region"
+            data-thumb="https://imagery.spaceeye.app/himawari/east-asia/thumbnail.jpg"
+            data-full="https://imagery.spaceeye.app/himawari/east-asia/2k.jpg"
+            data-satellite="Himawari-9" data-name="East Asia" data-minutes="20"
+            aria-pressed="false">
+            <img src="https://imagery.spaceeye.app/himawari/east-asia/thumbnail.jpg" alt="" loading="lazy" decoding="async" onerror="this.hidden = true">
+            <span class="tile__label">
+              <span class="tile__satellite">Himawari-9</span>
+              <span class="tile__name">East Asia</span>
+            </span>
+            <span class="tile__check" aria-hidden="true"><svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span>
+          </button>
+        </li>
+        <li data-kind="region">
+          <button
+            type="button" class="tile"
+            data-view="australia" data-kind="region"
+            data-thumb="https://imagery.spaceeye.app/himawari/australia/thumbnail.jpg"
+            data-full="https://imagery.spaceeye.app/himawari/australia/2k.jpg"
+            data-satellite="Himawari-9" data-name="Australia" data-minutes="20"
+            aria-pressed="false">
+            <img src="https://imagery.spaceeye.app/himawari/australia/thumbnail.jpg" alt="" loading="lazy" decoding="async" onerror="this.hidden = true">
+            <span class="tile__label">
+              <span class="tile__satellite">Himawari-9</span>
+              <span class="tile__name">Australia</span>
+            </span>
+            <span class="tile__check" aria-hidden="true"><svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span>
+          </button>
+        </li>
+        <li data-kind="region">
+          <button
+            type="button" class="tile"
+            data-view="middle-east-south-asia" data-kind="region"
+            data-thumb="https://imagery.spaceeye.app/meteosat-9/middle-east-south-asia/thumbnail.jpg"
+            data-full="https://imagery.spaceeye.app/meteosat-9/middle-east-south-asia/2k.jpg"
+            data-satellite="Meteosat-9" data-name="Middle East & South Asia" data-minutes="15"
+            aria-pressed="false">
+            <img src="https://imagery.spaceeye.app/meteosat-9/middle-east-south-asia/thumbnail.jpg" alt="" loading="lazy" decoding="async" onerror="this.hidden = true">
+            <span class="tile__label">
+              <span class="tile__satellite">Meteosat-9</span>
+              <span class="tile__name">Middle East & South Asia</span>
+            </span>
+            <span class="tile__check" aria-hidden="true"><svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span>
+          </button>
+        </li>
+        <li data-kind="region">
+          <a class="tile tile--more" href="#satellites">
+            <span class="tile__others" aria-hidden="true">
+              <img src="https://imagery.spaceeye.app/goes-17/us-west-coast/thumbnail.jpg" alt="" loading="lazy" decoding="async" onerror="this.hidden = true">
+              <img src="https://imagery.spaceeye.app/goes-16/tropical-atlantic/thumbnail.jpg" alt="" loading="lazy" decoding="async" onerror="this.hidden = true">
+              <img src="https://imagery.spaceeye.app/meteosat-11/northern-africa/thumbnail.jpg" alt="" loading="lazy" decoding="async" onerror="this.hidden = true">
+              <img src="https://imagery.spaceeye.app/himawari/southeast-asia/thumbnail.jpg" alt="" loading="lazy" decoding="async" onerror="this.hidden = true">
+            </span>
+            <span class="tile__label">
+              <span class="tile__name">…and 8 more</span>
+            </span>
+          </a>
+        </li>
+        <li data-kind="full-disk">
+          <button
+            type="button" class="tile"
+            data-view="goes-east-full-disk" data-kind="full-disk"
+            data-thumb="https://imagery.spaceeye.app/goes-16/full-disk/thumbnail.jpg"
+            data-full="https://imagery.spaceeye.app/goes-16/full-disk/2k.jpg"
+            data-satellite="GOES-East" data-name="Full Disk" data-minutes="20"
+            aria-pressed="false">
+            <img src="https://imagery.spaceeye.app/goes-16/full-disk/thumbnail.jpg" alt="" loading="lazy" decoding="async" onerror="this.hidden = true">
+            <span class="tile__label">
+              <span class="tile__satellite">GOES-East</span>
+              <span class="tile__name">Full Disk</span>
+            </span>
+            <span class="tile__check" aria-hidden="true"><svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span>
+          </button>
+        </li>
+        <li data-kind="full-disk">
+          <button
+            type="button" class="tile"
+            data-view="meteosat-12-full-disk" data-kind="full-disk"
+            data-thumb="https://imagery.spaceeye.app/meteosat-11/full-disk/thumbnail.jpg"
+            data-full="https://imagery.spaceeye.app/meteosat-11/full-disk/medium.jpg"
+            data-satellite="Meteosat-12" data-name="Full Disk" data-minutes="15"
+            aria-pressed="false">
+            <img src="https://imagery.spaceeye.app/meteosat-11/full-disk/thumbnail.jpg" alt="" loading="lazy" decoding="async" onerror="this.hidden = true">
+            <span class="tile__label">
+              <span class="tile__satellite">Meteosat-12</span>
+              <span class="tile__name">Full Disk</span>
+            </span>
+            <span class="tile__check" aria-hidden="true"><svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span>
+          </button>
+        </li>
+        <li data-kind="full-disk">
+          <button
+            type="button" class="tile"
+            data-view="himawari-full-disk" data-kind="full-disk"
+            data-thumb="https://imagery.spaceeye.app/himawari/full-disk/thumbnail.jpg"
+            data-full="https://imagery.spaceeye.app/himawari/full-disk/2k.jpg"
+            data-satellite="Himawari-9" data-name="Full Disk" data-minutes="20"
+            aria-pressed="false">
+            <img src="https://imagery.spaceeye.app/himawari/full-disk/thumbnail.jpg" alt="" loading="lazy" decoding="async" onerror="this.hidden = true">
+            <span class="tile__label">
+              <span class="tile__satellite">Himawari-9</span>
+              <span class="tile__name">Full Disk</span>
+            </span>
+            <span class="tile__check" aria-hidden="true"><svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span>
+          </button>
+        </li>
+        <li data-kind="full-disk">
+          <button
+            type="button" class="tile"
+            data-view="goes-west-full-disk" data-kind="full-disk"
+            data-thumb="https://imagery.spaceeye.app/goes-17/full-disk/thumbnail.jpg"
+            data-full="https://imagery.spaceeye.app/goes-17/full-disk/2k.jpg"
+            data-satellite="GOES-West" data-name="Full Disk" data-minutes="20"
+            aria-pressed="false">
+            <img src="https://imagery.spaceeye.app/goes-17/full-disk/thumbnail.jpg" alt="" loading="lazy" decoding="async" onerror="this.hidden = true">
+            <span class="tile__label">
+              <span class="tile__satellite">GOES-West</span>
+              <span class="tile__name">Full Disk</span>
+            </span>
+            <span class="tile__check" aria-hidden="true"><svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span>
+          </button>
+        </li>
+        <li data-kind="full-disk">
+          <button
+            type="button" class="tile"
+            data-view="meteosat-9-full-disk" data-kind="full-disk"
+            data-thumb="https://imagery.spaceeye.app/meteosat-9/full-disk/thumbnail.jpg"
+            data-full="https://imagery.spaceeye.app/meteosat-9/full-disk/small.jpg"
+            data-satellite="Meteosat-9" data-name="Full Disk" data-minutes="15"
+            aria-pressed="false">
+            <img src="https://imagery.spaceeye.app/meteosat-9/full-disk/thumbnail.jpg" alt="" loading="lazy" decoding="async" onerror="this.hidden = true">
+            <span class="tile__label">
+              <span class="tile__satellite">Meteosat-9</span>
+              <span class="tile__name">Full Disk</span>
+            </span>
+            <span class="tile__check" aria-hidden="true"><svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span>
+          </button>
+        </li>
+        <li>
+          <a class="tile tile--new" href="#own-views">
+            <span class="tile__plus" aria-hidden="true">+</span>
+            <span class="tile__label">
+              <span class="tile__satellite">Custom view</span>
+              <span class="tile__name">Crop your own</span>
+            </span>
+          </a>
+        </li>
+      </ul>
+
+      <p class="picker__status" role="status">
+        <span class="picker__dot" aria-hidden="true"></span>
+        <span data-picker-status>A new image every 20 min</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="features">
+  <div class="container">
+    <header class="section__head" data-reveal>
+      <h2><span class="phrase">Pick a view.</span> <span class="phrase">SpaceEye does the rest.</span></h2>
+      <p class="lead">
+        Every 15 to 20 minutes it downloads the newest image from a weather satellite in
+        geostationary orbit and makes it your wallpaper.
+      </p>
+    </header>
+
+    <div class="bento">
+      <article class="card card--cadence" data-reveal>
+        <div class="card__art">
+          <div class="dayline" data-dayline>
+            <p class="dayline__count">
+              <strong data-dayline-count>72</strong>
+              <span data-dayline-label>new images a day</span>
+            </p>
+            <div class="dayline__ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="dayline__hours" aria-hidden="true">
+              <span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span>
+            </div>
+          </div>
+        </div>
+        <div class="card__body">
+          <h3>A new image every 20 minutes</h3>
+          <p>
+            Watch storms form, the sun rise over the ocean and night fall across the continents,
+            almost as they happen.
+          </p>
+        </div>
+      </article>
+
+      <article class="card card--views" data-reveal>
+        <div class="card__art">
+          <div class="disks" aria-hidden="true">
+            <span class="disks__disk"><img src="https://imagery.spaceeye.app/goes-17/full-disk/thumbnail.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="disks__disk"><img src="https://imagery.spaceeye.app/goes-16/full-disk/thumbnail.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="disks__disk"><img src="https://imagery.spaceeye.app/meteosat-11/full-disk/thumbnail.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="disks__disk"><img src="https://imagery.spaceeye.app/meteosat-9/full-disk/thumbnail.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="disks__disk"><img src="https://imagery.spaceeye.app/himawari/full-disk/thumbnail.jpg" alt="" loading="lazy" decoding="async"></span>
+          </div>
+        </div>
+        <div class="card__body">
+          <h3>19 views from 5 satellites</h3>
+          <p>The whole planet, or the region you live in.</p>
+          <a class="link" href="#satellites">Meet the satellites <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"/></svg></a>
+        </div>
+      </article>
+
+      <article class="card card--sharp" data-reveal>
+        <div class="card__art">
+          <div class="sizes" aria-hidden="true">
+            <span class="sizes__box"><b>7,200 px</b></span>
+            <span class="sizes__box"><b>4,800</b></span>
+            <span class="sizes__box"><b>2,400</b></span>
+          </div>
+        </div>
+        <div class="card__body">
+          <h3>Sharp on any display</h3>
+          <p>Images up to 7,200 pixels wide, chosen to suit the resolution of each display.</p>
+        </div>
+      </article>
+
+      <article class="card card--quiet" data-reveal>
+        <div class="card__art">
+          <div class="menu on-mac" aria-hidden="true">
+            <div class="menubar">
+              <span class="menubar__app"><svg class="icon" viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M1.2 8C3 4.6 6.2 2.5 10 2.5S17 4.6 18.8 8C17 11.4 13.8 13.5 10 13.5S3 11.4 1.2 8z"/><circle cx="10" cy="8" r="2.8" fill="currentColor" stroke="none"/></svg></span>
+              <span class="menubar__item menubar__item--wifi"></span>
+              <span class="menubar__item menubar__item--battery"></span>
+              <span class="menubar__clock" data-clock>9:41 AM</span>
+            </div>
+            <div class="menu__window"><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="menu menu--windows on-windows" aria-hidden="true">
+            <div class="menu__window"><i></i><i></i><i></i><i></i></div>
+            <div class="menubar">
+              <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10L8 5.5l4.5 4.5"/></svg>
+              <span class="menubar__app"><svg class="icon" viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M1.2 8C3 4.6 6.2 2.5 10 2.5S17 4.6 18.8 8C17 11.4 13.8 13.5 10 13.5S3 11.4 1.2 8z"/><circle cx="10" cy="8" r="2.8" fill="currentColor" stroke="none"/></svg></span>
+              <span class="menubar__item menubar__item--wifi"></span>
+              <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6.3h2.3l3.2-2.8v9L4.3 9.7H2zM10 5.8a3.2 3.2 0 0 1 0 4.4M11.9 4a5.7 5.7 0 0 1 0 8"/></svg>
+              <span class="menubar__item menubar__item--battery"></span>
+              <span class="menubar__clock"><span data-clock>9:41 AM</span><span data-date="numeric">12/28/2026</span></span>
+            </div>
+          </div>
+        </div>
+        <div class="card__body">
+          <h3>Out of your way</h3>
+          <p>
+            Lives in the menu bar on a Mac and in the notification area on Windows, and starts
+            when you log in, if you want it to.
+          </p>
+        </div>
+      </article>
+
+      <article class="card card--free" data-reveal>
+        <div class="card__art">
+          <ul class="checks" role="list">
+            <li><svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg> No ads</li>
+            <li><svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg> No accounts</li>
+            <li><svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg> No in-app purchases</li>
+          </ul>
+        </div>
+        <div class="card__body">
+          <h3>Free and open source</h3>
+          <p>The source code of every SpaceEye app is on GitHub, for everyone.</p>
+          <a class="link" href="#open-source">See the code <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"/></svg></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tinted" id="desktop">
+  <div class="container">
+    <header class="section__head section__head--center" data-reveal>
+      <h2><span class="phrase">At home on</span> <span class="phrase">Mac and Windows.</span></h2>
+      <p class="lead">
+        It’s the same SpaceEye on both, from the views to the settings, with the look
+        of macOS on a Mac and of Windows on a PC.
+      </p>
+      <div class="segmented segmented--large" role="group" aria-label="Show SpaceEye on">
+        <button type="button" class="segmented__button" data-set-platform="mac" aria-pressed="true">Mac</button>
+        <button type="button" class="segmented__button" data-set-platform="windows" aria-pressed="false">Windows</button>
+      </div>
+    </header>
+
+    <div class="stage" data-reveal>
+      <figure class="stage__panel" data-panel="mac">
+        <div class="stage__screen">
+          <img
+            src="/assets/img/desktop-mac-1920.webp"
+            srcset="/assets/img/desktop-mac-960.webp 960w, /assets/img/desktop-mac-1920.webp 1920w"
+            sizes="(max-width: 720px) 200vw, min(100vw, 1200px)" width="1920" height="1080" loading="lazy" decoding="async"
+            alt="A Mac with a live view of the tropical Atlantic as its wallpaper, and SpaceEye’s window open under its icon in the menu bar">
+        </div>
+        <figcaption class="stage__note">
+          <p>
+            <b>One click away in the menu bar.</b>
+            The Mac App Store version is a native app, written in Swift.
+            <a class="link" href="https://github.com/KYDronePilot/SpaceEye-Swift">Read the source <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a>
+          </p>
+          <a class="badge" href="https://apps.apple.com/app/id1539851747?platform=mac">
+            <img src="/assets/badges/mac-app-store.svg" width="156" height="40" alt="Download on the Mac App Store" loading="lazy">
+          </a>
+        </figcaption>
+      </figure>
+
+      <figure class="stage__panel" data-panel="windows">
+        <div class="stage__screen stage__screen--windows">
+          <img
+            src="/assets/img/desktop-windows-1920.webp"
+            srcset="/assets/img/desktop-windows-960.webp 960w, /assets/img/desktop-windows-1920.webp 1920w"
+            sizes="(max-width: 720px) 200vw, min(100vw, 1200px)" width="1920" height="1080" loading="lazy" decoding="async"
+            alt="A Windows PC with a live view of Australia as its wallpaper, and SpaceEye’s window open above the taskbar">
+        </div>
+        <figcaption class="stage__note">
+          <p>
+            <b>One click away in the notification area.</b>
+            The original SpaceEye, built with Electron and TypeScript.
+            <a class="link" href="https://github.com/KYDronePilot/SpaceEye">Read the source <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a>
+          </p>
+          <a class="badge badge--microsoft" href="https://www.microsoft.com/store/apps/9NF3WZ8TT6MN?cid=storebadge&amp;ocid=badge">
+  <img src="/assets/badges/microsoft-store.svg" width="161" height="44" alt="Download from the Microsoft Store" loading="lazy">
+</a>
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="trio">
+      <article class="card" id="own-views" data-reveal>
+        <div class="card__art card__art--tall">
+          <div class="crop" aria-hidden="true">
+            <img src="/assets/img/full-disk-goes-east.webp" width="840" height="840" alt="" loading="lazy" decoding="async">
+            <div class="crop__frame"><i></i><i></i><i></i><i></i></div>
+          </div>
+        </div>
+        <div class="card__body">
+          <h3>Make your own views</h3>
+          <p>
+            Crop any full disk view to exactly the part of the Earth you want on your desktop.
+            Keep as many as you like.
+          </p>
+        </div>
+      </article>
+
+      <article class="card" data-reveal>
+        <div class="card__art card__art--tall">
+          <div class="sizer" data-sizer>
+            <div class="screen" aria-hidden="true">
+              <span class="screen__menubar on-mac"></span>
+              <span class="screen__stage">
+                <img src="/assets/img/full-disk-goes-east.webp" width="840" height="840" alt="" loading="lazy" decoding="async">
+              </span>
+              <span class="screen__dock on-mac"><i></i><i></i><i></i><i></i><i></i></span>
+              <span class="screen__taskbar on-windows"><i></i><i></i><i></i><i></i><i></i></span>
+            </div>
+            <label class="slider">
+              <span>Size on screen</span>
+              <input type="range" min="45" max="100" value="78" step="1">
+              <output class="slider__value">78%</output>
+            </label>
+          </div>
+        </div>
+        <div class="card__body">
+          <h3>The whole planet, sized to fit</h3>
+          <p>
+            Choose how much of the screen a full disk view fills. It always stays clear of the
+            menu bar, Dock or taskbar.
+          </p>
+        </div>
+      </article>
+
+      <article class="card" data-reveal>
+        <div class="card__art card__art--tall">
+          <div class="displays">
+            <label class="display display--large">
+              <input type="checkbox" aria-label="Show on Display 1" checked>
+              <span class="display__screen" aria-hidden="true">
+                <img src="/assets/img/hero-continental-us-960.webp" width="960" height="585" alt="" loading="lazy" decoding="async">
+              </span>
+              <span class="display__name"><span class="switch" aria-hidden="true"></span> Display 1</span>
+            </label>
+            <label class="display display--small">
+              <input type="checkbox" aria-label="Show on Display 2">
+              <span class="display__screen" aria-hidden="true">
+                <img src="/assets/img/hero-continental-us-960.webp" width="960" height="585" alt="" loading="lazy" decoding="async">
+              </span>
+              <span class="display__name"><span class="switch" aria-hidden="true"></span> Display 2</span>
+            </label>
+          </div>
+        </div>
+        <div class="card__body">
+          <h3>On the displays you choose</h3>
+          <p>
+            Show SpaceEye on every display, or only on some of them. On a Mac, you can
+            choose desktops (Spaces) too.
+          </p>
+        </div>
+      </article>
+    </div>
+
+    <ul class="also" role="list" data-reveal>
+      <li>
+        <h3>Backup mode</h3>
+        <p>When a live image isn’t available, one from the same time on an earlier day is shown instead.</p>
+      </li>
+      <li>
+        <h3>Always know what you’re seeing</h3>
+        <p>See when each image was taken, and when the next one is due.</p>
+      </li>
+      <li>
+        <h3>Light and dark</h3>
+        <p>The window follows the theme of your system, or keeps to the one you choose.</p>
+      </li>
+      <li>
+        <h3>Two languages</h3>
+        <p>In English and Simplified Chinese.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="iphone">
+  <div class="container">
+    <header class="section__head section__head--split" data-reveal>
+      <div>
+        <p class="eyebrow">
+          <img src="/assets/img/app-icon-iphone-256.png" width="56" height="56" alt="" loading="lazy">
+          SpaceEye for iPhone
+          <span class="eyebrow__tag">New</span>
+        </p>
+        <h2><span class="phrase">Live Earth widgets,</span> <span class="phrase">for your iPhone.</span></h2>
+        <p class="lead">
+          An iPhone app can’t change your wallpaper, so this one is made of widgets. Add one, and
+          it shows the latest image from a weather satellite and updates itself through the day.
+        </p>
+      </div>
+      <div class="section__actions">
+        <a class="badge" href="https://apps.apple.com/app/id1539851747?platform=iphone">
+          <img src="/assets/badges/app-store.svg" width="120" height="40" alt="Download SpaceEye for iPhone on the App Store" loading="lazy">
+        </a>
+        <a class="link" href="https://github.com/KYDronePilot/SpaceEye-Swift/tree/main/ios">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg> Read the source <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg>
+        </a>
+      </div>
+    </header>
+
+    <div class="widgets">
+      <article class="card card--rise card--home" data-reveal>
+        <div class="card__body">
+          <h3>Every widget, its own view</h3>
+          <p>Small, medium and large ones, side by side on your Home Screen.</p>
+        </div>
+        <div class="card__art">
+          <div class="phone">
+            <div class="phone__screen">
+              <img src="/assets/img/iphone-home.webp" width="680" height="1477" loading="lazy" decoding="async" alt="An iPhone’s Home Screen with four SpaceEye widgets: the continental US, the Earth from two satellites, and Australia">
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card card--rise card--lock" data-reveal>
+        <div class="card__body">
+          <h3>At a glance, on your Lock Screen</h3>
+          <p>Round and wide widgets, under the clock.</p>
+        </div>
+        <div class="card__art">
+          <div class="phone">
+            <div class="phone__screen">
+              <img src="/assets/img/iphone-lock.webp" width="680" height="1020" loading="lazy" decoding="async" alt="An iPhone’s Lock Screen with a wide and a round SpaceEye widget under the clock">
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card card--rise card--zoom" data-reveal>
+        <img class="card__backdrop" src="/assets/img/iphone-zoom.webp" width="900" height="986" loading="lazy" decoding="async" alt="A storm off the east coast of the United States, seen from space">
+        <div class="card__body">
+          <h3>Zoom in on storms</h3>
+          <p>Open any of the 19 views in the app, and get close to the clouds and coastlines.</p>
+        </div>
+      </article>
+
+      <article class="card card--standby" data-reveal>
+        <div class="card__body">
+          <h3>Earth on your nightstand</h3>
+          <p>In StandBy, the planet glows beside the clock while your iPhone charges.</p>
+        </div>
+        <div class="standby" aria-hidden="true">
+          <img src="/assets/img/full-disk-goes-east.webp" width="840" height="840" alt="" loading="lazy" decoding="async">
+          <p class="standby__clock"><span data-date="short">Mon Dec 28</span><b data-clock="short">9:41</b></p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tinted" id="satellites">
+  <div class="container">
+    <header class="section__head" data-reveal>
+      <h2><span class="phrase">Five satellites,</span> <span class="phrase">one planet.</span></h2>
+      <p class="lead">
+        Each one keeps station 35,786&nbsp;km above the equator and turns with the Earth, so it
+        always looks down on the same side of it. Here is the latest view from each, west to east.
+      </p>
+    </header>
+
+    <ol class="orbit" role="list" data-reveal>
+      <li class="satellite">
+        <div class="satellite__disk">
+          <img src="https://imagery.spaceeye.app/goes-17/full-disk/thumbnail.jpg" alt="The Earth as GOES-West sees it" loading="lazy" decoding="async">
+        </div>
+        <p class="satellite__longitude">137.2°W</p>
+        <h3 class="satellite__name">GOES-West</h3>
+        <p class="satellite__covers">The Pacific and the west of the Americas</p>
+        <ul class="satellite__views" role="list">
+          <li>Full Disk</li>
+          <li>US West Coast</li>
+          <li>Tropical Pacific</li>
+          <li>Northern Pacific</li>
+        </ul>
+      </li>
+      <li class="satellite">
+        <div class="satellite__disk">
+          <img src="https://imagery.spaceeye.app/goes-16/full-disk/thumbnail.jpg" alt="The Earth as GOES-East sees it" loading="lazy" decoding="async">
+        </div>
+        <p class="satellite__longitude">75.2°W</p>
+        <h3 class="satellite__name">GOES-East</h3>
+        <p class="satellite__covers">The Americas and the Atlantic</p>
+        <ul class="satellite__views" role="list">
+          <li>Full Disk</li>
+          <li>Continental US</li>
+          <li>Tropical Atlantic</li>
+          <li>Northern South America</li>
+          <li>Southern South America</li>
+        </ul>
+      </li>
+      <li class="satellite">
+        <div class="satellite__disk">
+          <img src="https://imagery.spaceeye.app/meteosat-11/full-disk/thumbnail.jpg" alt="The Earth as Meteosat-12 sees it" loading="lazy" decoding="async">
+        </div>
+        <p class="satellite__longitude">0°</p>
+        <h3 class="satellite__name">Meteosat-12</h3>
+        <p class="satellite__covers">Europe and Africa</p>
+        <ul class="satellite__views" role="list">
+          <li>Full Disk</li>
+          <li>Europe</li>
+          <li>Northern Africa</li>
+          <li>Southern Africa</li>
+        </ul>
+      </li>
+      <li class="satellite">
+        <div class="satellite__disk">
+          <img src="https://imagery.spaceeye.app/meteosat-9/full-disk/thumbnail.jpg" alt="The Earth as Meteosat-9 sees it" loading="lazy" decoding="async">
+        </div>
+        <p class="satellite__longitude">45.5°E</p>
+        <h3 class="satellite__name">Meteosat-9</h3>
+        <p class="satellite__covers">The Indian Ocean, Africa and the Middle East</p>
+        <ul class="satellite__views" role="list">
+          <li>Full Disk</li>
+          <li>Middle East & South Asia</li>
+        </ul>
+      </li>
+      <li class="satellite">
+        <div class="satellite__disk">
+          <img src="https://imagery.spaceeye.app/himawari/full-disk/thumbnail.jpg" alt="The Earth as Himawari-9 sees it" loading="lazy" decoding="async">
+        </div>
+        <p class="satellite__longitude">140.7°E</p>
+        <h3 class="satellite__name">Himawari-9</h3>
+        <p class="satellite__covers">East Asia, Australia and the western Pacific</p>
+        <ul class="satellite__views" role="list">
+          <li>Full Disk</li>
+          <li>Australia</li>
+          <li>East Asia</li>
+          <li>Southeast Asia</li>
+        </ul>
+      </li>
+    </ol>
+
+    <p class="orbit__note" data-reveal>
+      GOES is operated by NOAA, Meteosat by EUMETSAT and Himawari by the Japan Meteorological
+      Agency.
+    </p>
+  </div>
+</section>
+
+<section class="section" id="download">
+  <div class="container">
+    <header class="section__head section__head--center" data-reveal>
+      <h2>Get SpaceEye</h2>
+      <p class="lead">Free, with no ads and no accounts.</p>
+    </header>
+
+    <div class="downloads">
+      <article class="download" data-reveal>
+        <img class="download__icon" src="/assets/img/app-icon-256.png" width="72" height="72" alt="" loading="lazy">
+        <h3>SpaceEye for Mac</h3>
+        <p>The native Mac app, from the Mac App Store. Updates arrive through the store.</p>
+        <a class="badge" href="https://apps.apple.com/app/id1539851747?platform=mac">
+          <img src="/assets/badges/mac-app-store.svg" width="156" height="40" alt="Download on the Mac App Store" loading="lazy">
+        </a>
+        <p class="download__note">
+          macOS 12 or later. There is also a
+          <a href="https://github.com/KYDronePilot/SpaceEye/releases/latest">direct download on GitHub</a>, for macOS 13
+          or later.
+        </p>
+      </article>
+
+      <article class="download" data-reveal>
+        <img class="download__icon" src="/assets/img/app-icon-256.png" width="72" height="72" alt="" loading="lazy">
+        <h3>SpaceEye for Windows</h3>
+        <p>From the Microsoft Store. You don’t need a Microsoft account to download it.</p>
+        <a class="badge badge--microsoft" href="https://www.microsoft.com/store/apps/9NF3WZ8TT6MN?cid=storebadge&amp;ocid=badge">
+  <img src="/assets/badges/microsoft-store.svg" width="161" height="44" alt="Download from the Microsoft Store" loading="lazy">
+</a>
+        <p class="download__note">
+          Windows 10 or later. There is also an
+          <a href="https://github.com/KYDronePilot/SpaceEye/releases/latest">installer on GitHub</a>. Windows will warn
+          that it could be dangerous, and <a href="https://github.com/KYDronePilot/SpaceEye/wiki/Installing-on-Windows#step-2-dismiss-browser-warnings">the guide</a> shows how to
+          carry on.
+        </p>
+      </article>
+
+      <article class="download" data-reveal>
+        <img class="download__icon download__icon--ios" src="/assets/img/app-icon-iphone-256.png" width="72" height="72" alt="" loading="lazy">
+        <h3>SpaceEye for iPhone</h3>
+        <p>Live views of the Earth in widgets, for your Home Screen, Lock Screen and StandBy.</p>
+        <a class="badge" href="https://apps.apple.com/app/id1539851747?platform=iphone">
+          <img src="/assets/badges/app-store.svg" width="120" height="40" alt="Download SpaceEye for iPhone on the App Store" loading="lazy">
+        </a>
+        <p class="download__note">iOS 17 or later</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tinted" id="open-source">
+  <div class="container">
+    <header class="section__head" data-reveal>
+      <h2><span class="phrase">Open source,</span> <span class="phrase">every app.</span></h2>
+      <p class="lead">
+        SpaceEye began as one app for Mac and Windows, and it still is. The Mac App
+        Store version and the iPhone app are native ones, and their source is public too.
+      </p>
+    </header>
+
+    <div class="repos">
+      <a class="repo" href="https://github.com/KYDronePilot/SpaceEye" data-reveal>
+        <p class="repo__path">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+          <span>KYDronePilot/<b>SpaceEye</b></span>
+        </p>
+        <p class="repo__about">
+          The original SpaceEye, for Mac and Windows, and the home of the project.
+          Issues and feature requests for all the apps are kept here.
+        </p>
+        <p class="repo__facts">
+          <span class="repo__language repo__language--typescript">TypeScript</span>
+          <span>Electron</span>
+          <span>MIT</span>
+          <span class="stars" data-github-stars="KYDronePilot/SpaceEye" hidden><svg class="icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 .9l2.1 4.5 4.9.6-3.6 3.4.9 4.9L8 11.9l-4.3 2.4.9-4.9L1 6l4.9-.6z"/></svg><span data-count></span></span>
+        </p>
+      </a>
+
+      <a class="repo" href="https://github.com/KYDronePilot/SpaceEye-Swift" data-reveal>
+        <p class="repo__path">
+          <svg class="icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+          <span>KYDronePilot/<b>SpaceEye-Swift</b></span>
+          <span class="repo__tag">Newly open source</span>
+        </p>
+        <p class="repo__about">
+          The native apps, written in Swift and SwiftUI: the SpaceEye you get from
+          the Mac App Store, and SpaceEye for iPhone.
+        </p>
+        <p class="repo__facts">
+          <span class="repo__language repo__language--swift">Swift</span>
+          <span>SwiftUI</span>
+          <span>MIT</span>
+        </p>
+      </a>
+    </div>
+
+    <p class="repos__more" data-reveal>
+      Found a bug, or have an idea?
+      <a class="link" href="https://github.com/KYDronePilot/SpaceEye/issues">Open an issue on GitHub <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a>
+    </p>
+  </div>
+</section>
+
+<section class="section" id="questions">
+  <div class="container questions">
+    <header class="section__head" data-reveal>
+      <h2>Questions</h2>
+    </header>
+
+    <div class="faq" data-reveal>
+      <details>
+        <summary>Is SpaceEye really free?</summary>
+        <p>
+          Yes. There are no ads, no accounts and no in-app purchases, and the source code is
+          <a href="#open-source">on GitHub</a>.
+        </p>
+      </details>
+
+      <details>
+        <summary>How often does my wallpaper change?</summary>
+        <p>
+          Every 15 to 20 minutes, depending on the satellite your view comes from.
+          SpaceEye fetches each new image in the background, so there is nothing for
+          you to do. On an iPhone, iOS decides when widgets update, so a widget can be a little
+          behind.
+        </p>
+      </details>
+
+      <details>
+        <summary>Why is my wallpaper dark?</summary>
+        <p>
+          You are looking at the night side of the Earth. After sunset the imagery shows clouds
+          in infrared over the lights of cities, and daylight returns with the sunrise.
+        </p>
+      </details>
+
+      <details>
+        <summary>What happens when a satellite stops sending images?</summary>
+        <p>
+          The view goes into backup mode: it shows an image from the same time on an earlier day
+          until live images are back.
+        </p>
+      </details>
+
+      <details>
+        <summary>Does it work with more than one display?</summary>
+        <p>
+          Yes. Each display gets an image suited to its resolution, and you can choose which
+          of them show SpaceEye. On a Mac, you can choose desktops (Spaces) too.
+        </p>
+      </details>
+
+      <details>
+        <summary>Where is SpaceEye’s window?</summary>
+        <p>
+          It opens from the eye icon: in the menu bar on a Mac, or in the notification area on
+          Windows, where new icons start out behind the ^ arrow.
+        </p>
+      </details>
+
+      <details>
+        <summary>Can it set the wallpaper of my iPhone?</summary>
+        <p>
+          iOS doesn’t let apps do that, which is why SpaceEye for iPhone is made of
+          widgets. If you would like the Earth behind your Lock Screen too, turn on Photos album
+          mode in its settings: it saves new images to an album, for a Photo Shuffle Lock Screen
+          to show.
+        </p>
+      </details>
+
+      <details>
+        <summary>I have EarthWatch. Should I switch?</summary>
+        <p>
+          SpaceEye for iPhone is what EarthWatch has grown into. If you set up your
+          Lock Screen with EarthWatch, turn on Photos album mode in SpaceEye’s
+          settings, and it carries on with the same album.
+        </p>
+      </details>
+    </div>
+  </div>
+</section>
+
+
+    </main>
+
+    <footer class="footer">
+  <div class="container">
+    <section class="thanks" id="acknowledgements" aria-labelledby="thanks-title">
+      <h2 class="thanks__title" id="thanks-title">Acknowledgements</h2>
+      <p>
+        Special thanks to <a href="https://www.star.nesdis.noaa.gov/star/index.php">NOAA STAR</a>
+        and the <a href="http://rammb.cira.colostate.edu/">Regional and Mesoscale Meteorology
+        Branch (RAMMB)</a> of NOAA/NESDIS (located at Colorado State University) for providing
+        the satellite imagery. Contains modified
+        <a href="https://www.eumetsat.int">EUMETSAT</a> Meteosat data
+        2026.
+      </p>
+    </section>
+
+    <div class="footer__main">
+      <div class="footer__about">
+        <a class="brand" href="/" aria-label="SpaceEye home">
+          <img src="/assets/img/app-icon-128.png" width="32" height="32" alt="" loading="lazy">
+          <span>SpaceEye</span>
+        </a>
+        <p>Live Earth from space, on your desktop.</p>
+      </div>
+
+      <nav class="footer__links" aria-labelledby="footer-get">
+        <h2 id="footer-get">Get it</h2>
+        <a href="https://apps.apple.com/app/id1539851747?platform=mac">Mac App Store</a>
+        <a href="https://www.microsoft.com/store/apps/9NF3WZ8TT6MN?cid=storebadge&amp;ocid=badge">Microsoft Store</a>
+        <a href="https://apps.apple.com/app/id1539851747?platform=iphone">App Store for iPhone</a>
+        <a href="https://github.com/KYDronePilot/SpaceEye/releases/latest">GitHub releases</a>
+      </nav>
+
+      <nav class="footer__links" aria-labelledby="footer-source">
+        <h2 id="footer-source">Source</h2>
+        <a href="https://github.com/KYDronePilot/SpaceEye">SpaceEye</a>
+        <a href="https://github.com/KYDronePilot/SpaceEye-Swift">SpaceEye-Swift</a>
+        <a href="https://github.com/KYDronePilot/SpaceEye/issues">Report an issue</a>
+      </nav>
+
+      <nav class="footer__links" aria-labelledby="footer-more">
+        <h2 id="footer-more">More</h2>
+        <a href="/changelog/">What's New</a>
+        <a href="/privacypolicy/">Privacy Policy</a>
+        <a href="mailto:kydronepilotdev@gmail.com">Email</a>
+      </nav>
+    </div>
+
+    <p class="footer__legal">Made by <a href="https://github.com/KYDronePilot">KYDronePilot</a>.
+      SpaceEye is released under the MIT License.
+    </p>
+  </div>
+</footer>
+
+  </body>
+</html>
